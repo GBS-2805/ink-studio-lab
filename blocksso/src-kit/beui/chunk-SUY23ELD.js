@@ -1,0 +1,1 @@
+import{c as a}from"./chunk-SRQJFCC4.js";var i=a({name:"Lift",duration:.1,vary:.03,room:.08,build:e=>{e.click({freq:2400,q:1.2,decay:.004,gain:.35}),e.strike({freq:160,material:"wood",bend:1.25,decay:.05,gain:.5}),e.tone({freq:180,to:340,attack:.005,decay:.06,gain:.25})}});export{i as a};

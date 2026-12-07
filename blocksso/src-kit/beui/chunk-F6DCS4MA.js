@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-SRQJFCC4.js";var r=e({name:"Copy",duration:.1,room:.1,build:a=>{a.click({freq:4200,q:2,decay:.003,gain:.3}),a.strike({freq:1900,material:"glass",decay:.03,gain:.4}),a.click({freq:5e3,q:2,at:.055,decay:.003,gain:.3}),a.strike({freq:2500,material:"glass",at:.055,decay:.035,gain:.4})}});export{r as a};

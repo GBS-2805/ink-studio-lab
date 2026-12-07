@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-SRQJFCC4.js";var a=e({name:"Buzz",duration:.09,room:.05,build:o=>{o.tone({type:"sawtooth",freq:125,attack:.004,decay:.075,gain:.35}),o.strike({freq:95,material:"wood",decay:.07,gain:.4})}});export{a};

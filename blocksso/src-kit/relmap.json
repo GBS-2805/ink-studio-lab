@@ -1,0 +1,5 @@
+{
+ "chat-03": {
+  "./data.json": "./rel-chat-03-data-json.js"
+ }
+}

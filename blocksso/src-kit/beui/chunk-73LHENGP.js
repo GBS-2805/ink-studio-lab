@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-SRQJFCC4.js";var d=e({name:"Pop",duration:.06,vary:.04,room:.08,build:o=>{o.click({freq:1800,q:1,decay:.003,gain:.3}),o.tone({freq:220,to:750,glide:.035,decay:.04,gain:.65})}});export{d as a};

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/ink-studio-lab/icon-192.png" />
+    <link rel="apple-touch-icon" href="/ink-studio-lab/icon-192.png" />
+    <link rel="manifest" href="/ink-studio-lab/manifest.webmanifest" />
+    <meta name="theme-color" content="#17151B" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Remix: Ink Studio — Vector &amp; Motion Editor</title>
+    <meta name="description" content="Mobile-first browser-based vector and motion editor with Illustrator-grade drawing, Figma-style ergonomics, and a spring-physics motion engine." />
+    <meta property="og:title" content="Remix: Ink Studio — Vector & Motion Editor" />
+    <meta property="og:description" content="Mobile-first browser-based vector and motion editor with Bezier pen tools, live Pathfinder booleans, thermal goo wheels, and GSAP/Lottie export." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+      html, body, #root {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+    </style>
+    <script type="module" crossorigin src="/ink-studio-lab/assets/main-DgOrdN7P.js"></script>
+    <link rel="modulepreload" crossorigin href="/ink-studio-lab/assets/WakeSlider-BJsD2Vhc.js">
+    <link rel="stylesheet" crossorigin href="/ink-studio-lab/assets/WakeSlider-DvJe5OOk.css">
+    <link rel="stylesheet" crossorigin href="/ink-studio-lab/assets/main-B-yoU7dC.css">
+  </head>
+  <body class="bg-[#ECEEF2] dark:bg-[#0D0D0F] text-[#13151A] dark:text-[#F4EFE6]">
+    <div id="root"></div>
+      <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/ink-studio-lab/sw.js").catch(function () {});
+        });
+      }
+    </script>
+</body>
+</html>

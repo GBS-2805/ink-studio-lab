@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-S2S36EXH.js";import{b as t}from"./chunk-BWK6SBOP.js";import{c as o}from"./chunk-GINGPXMU.js";var p=o(t());function e(i){return(0,p.jsx)(n,{...i,animation:"roll"})}export{e as a};

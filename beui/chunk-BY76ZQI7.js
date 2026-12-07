@@ -1,0 +1,1 @@
+import{e as a}from"./chunk-UMFAEJTP.js";var c=a({name:"Success",duration:.5,room:.25,build:e=>{e.click({freq:2500,q:1,decay:.004,gain:.18}),e.strike({freq:1047,material:"mallet",decay:.28,gain:.5}),e.click({freq:2500,q:1,at:.085,decay:.004,gain:.18}),e.strike({freq:1568,material:"mallet",at:.085,decay:.38,gain:.5})}});export{c as a};

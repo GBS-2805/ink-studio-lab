@@ -1,0 +1,287 @@
+<!DOCTYPE html><html data-app-hydrated="false" class="size-full min-h-screen" dir="ltr" lang="en"><head><meta charSet="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link rel="stylesheet" href="/assets/index-DDDwzuy8.css" data-precedence="default"/><link rel="stylesheet" href="/assets/playful-geometric-DBjnNadk.css" data-precedence="default"/><title>Playful Geometric landing page | DesignPrompts</title><meta content="Host Grotesk and Instrument Sans on pale paper, with violet, pink, amber and mint pieces held by dark outlines and hard offset shadows. An activity-book layout joins the reading spreads, journal images and horizontal pricing tickets." name="description"/><meta content="Playful Geometric landing page | DesignPrompts" property="og:title"/><meta content="Host Grotesk and Instrument Sans on pale paper, with violet, pink, amber and mint pieces held by dark outlines and hard offset shadows. An activity-book layout joins the reading spreads, journal images and horizontal pricing tickets." property="og:description"/><meta content="DesignPrompts" property="og:site_name"/><meta content="website" property="og:type"/><meta content="https://designprompts.dev/og.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="DesignPrompts social preview" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Playful Geometric landing page | DesignPrompts" name="twitter:title"/><meta content="Host Grotesk and Instrument Sans on pale paper, with violet, pink, amber and mint pieces held by dark outlines and hard offset shadows. An activity-book layout joins the reading spreads, journal images and horizontal pricing tickets." name="twitter:description"/><meta content="https://designprompts.dev/og.png" name="twitter:image"/><meta content="DesignPrompts social preview" name="twitter:image:alt"/><meta content="index, follow" name="robots"/><meta content="https://designprompts.dev/playful-geometric" property="og:url"/><link rel="modulepreload" href="/assets/index-vAW-5BEo.js"/><link rel="modulepreload" href="/assets/jsx-runtime-EIAPxkjE.js"/><link rel="modulepreload" href="/assets/compiler-runtime-BtRRNBst.js"/><link rel="modulepreload" href="/assets/react-dom-DNE3igIR.js"/><link rel="modulepreload" href="/assets/createServerFn-H19eHAdU.js"/><link rel="modulepreload" href="/assets/link-BMTPg6su.js"/><link rel="modulepreload" href="/assets/lazyRouteComponent-DYU2DSVW.js"/><link rel="modulepreload" href="/assets/useMatch-FaPpL8rP.js"/><link rel="modulepreload" href="/assets/useSelector-D7DY4J2N.js"/><link rel="modulepreload" href="/assets/with-selector-WjkaT7FU.js"/><link rel="modulepreload" href="/assets/useNavigate-BHJbaoch.js"/><link rel="modulepreload" href="/assets/auth-state-CvSUSDLV.js"/><link rel="modulepreload" href="/assets/ConvexAuthState-DgyYsjiM.js"/><link rel="modulepreload" href="/assets/site-DpDYpqJG.js"/><link rel="modulepreload" href="/assets/product-CVINRcVj.js"/><link rel="modulepreload" href="/assets/-meta-CRtrCs80.js"/><link rel="modulepreload" href="/assets/preload-helper-BLdHbfdN.js"/><link rel="modulepreload" href="/assets/cn-FREdMtAG.js"/><link rel="modulepreload" href="/assets/auth-paths-Bbu2fW7r.js"/><link rel="modulepreload" href="/assets/auth-search-BixQx6bu.js"/><link rel="modulepreload" href="/assets/fonts-Bg4yNgRx.js"/><link rel="modulepreload" href="/assets/faces-YMxFeL-C.js"/><link rel="modulepreload" href="/assets/contract-CQ8DJViy.js"/><link rel="modulepreload" href="/assets/faq-BD9eRC4F.js"/><link rel="modulepreload" href="/assets/document-d9AVZm_s.js"/><link rel="modulepreload" href="/assets/-content-B1Sh9H5n.js"/><link rel="modulepreload" href="/assets/pack-hydration-D0RfqBbA.js"/><link rel="modulepreload" href="/assets/catalogue-D6ZASp4N.js"/><link rel="modulepreload" href="/assets/prompts.generated-wZ79dLcN.js"/><link rel="modulepreload" href="/assets/fill-Dma0hG_c.js"/><link rel="modulepreload" href="/assets/marketing-BdQkqPRr.js"/><link rel="modulepreload" href="/assets/item-D1Ym-Iqr.js"/><link rel="modulepreload" href="/assets/catalogue-counts-BHoRZ6OQ.js"/><link rel="modulepreload" href="/assets/playful-geometric-DnHn94UW.js"/><link rel="modulepreload" href="/assets/native-screen-DzK9GtQX.js"/><link rel="modulepreload" href="/assets/hooks-DydqBhZ1.js"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/manifest.webmanifest" rel="manifest"/><link href="https://designprompts.dev/playful-geometric" rel="canonical"/><link href="https://designprompts.dev/blog/feed.xml" rel="alternate" type="application/rss+xml" title="DesignPrompts blog"/></head><body><!--$--><div class="flex h-dvh flex-col bg-background text-foreground"><div class="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2 text-sm"><p class="min-w-0 truncate font-semibold">Playful Geometric</p><div class="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2"><a data-hook="native-style.pack" href="/landingkit/playful-geometric" class="underline">Browse Playful Geometric components</a><a data-hook="native-style.pro" href="/pricing" class="pill-pro cursor-pointer transition-[box-shadow,scale] duration-150 ease-expo">Get Pro</a></div></div><div class="flex min-h-0 flex-1 flex-col overflow-hidden bg-card"><div class="flex shrink-0 items-center gap-3 border-b px-3 py-2 text-xs text-muted-foreground"><span>Fictional Acme demo</span><label class="ml-auto flex shrink-0 items-center gap-2">Section<select aria-label="Preview section" data-hook="preview.section" class="rounded border bg-card px-2 py-1 text-foreground"><option value="hero" selected="">hero</option><option value="about">about</option><option value="features">features</option><option value="blog">blog</option><option value="process">process</option><option value="benefits">benefits</option><option value="testimonials">testimonials</option><option value="pricing">pricing</option><option value="faq">faq</option><option value="closing">closing</option><option value="footer">footer</option></select></label></div><div data-hook="preview.page" data-preview-host="native" data-preview-scroll="true" class="min-h-0 flex-1 overflow-auto overscroll-contain" style="container-type:inline-size;container-name:native-preview;isolation:isolate;height:80dvh"><!--$--><div><div data-native-style="playful-geometric"><div class="page">
+<main>
+<section id="hero" data-section="hero" class="hero">
+<header class="site-header"><div class="brand-lockup"><span class="shape-mark flower " aria-hidden="true"></span><span data-copy-id="brand" class="brand-name">Acme</span></div><nav aria-label="Main navigation"><ul data-copy-list="navigation">
+<li><a href="#features" data-scroll="features">Features</a></li>
+<li><a href="#pricing" data-scroll="pricing">Pricing</a></li>
+<li><a href="#about" data-scroll="about">About</a></li>
+<li><a href="#blog" data-scroll="blog">Blog</a></li>
+</ul></nav><div class="header-pieces" aria-hidden="true"><span></span><span></span><span></span></div></header><div class="hero-spread"><div class="hero-copy"><h1 data-copy-id="hero.title">Transform the way your <span>team works</span></h1>
+<p data-copy-id="hero.description" class="hero-description">Acme Platform brings your team together with powerful tools designed to streamline workflows, boost productivity, and drive results.</p>
+<div class="actions">
+<a class="button" href="#pricing" data-scroll="pricing"><span data-copy-id="hero.primary">Start free trial</span><span class="button-icon" aria-hidden="true">↗</span></a>
+<a class="button button-secondary" href="#process" data-scroll="process"><span data-copy-id="hero.secondary">Watch demo</span><span class="button-icon" aria-hidden="true">▷</span></a>
+</div>
+<p data-copy-id="hero.trust" class="hero-trust">Join 50,000+ teams already using Acme</p>
+</div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 560 560" fill="none"><g stroke="#252b3a" stroke-width="4.5" stroke-linejoin="round"><rect x="54" y="164" width="407" height="331" rx="30" fill="#252b3a" stroke="none"></rect><rect x="43" y="151" width="407" height="331" rx="30" fill="#fffdf5"></rect><path d="M67 196H425M67 238H425M67 280H425M67 322H425M67 364H425M67 406H425M67 448H425M95 175V460M137 175V460M179 175V460M221 175V460M263 175V460M305 175V460M347 175V460M389 175V460" stroke="#e4dfef" stroke-width="1.8"></path><g transform="rotate(-8 163 169)"><path d="M67 149a94 94 0 0 1 188 0v103H67z" fill="#252b3a"></path><path d="M58 139a94 94 0 0 1 188 0v103H58z" fill="#7041ed"></path><path d="M110 146v12M152 146v12" stroke="#fffdf5" stroke-width="8" stroke-linecap="round"></path><path d="M111 183q21 21 42 0" stroke="#fffdf5" stroke-linecap="round"></path></g><g transform="rotate(9 363 230)"><rect x="269" y="145" width="203" height="166" rx="28" fill="#252b3a"></rect><rect x="260" y="135" width="203" height="166" rx="28" fill="#9bf1cd"></rect><path d="M306 204h15M336 204h15M367 204h44M306 232h91" stroke-width="7" stroke-linecap="round"></path><circle cx="451" cy="138" r="39" fill="#ffd05b"></circle><path d="m433 138 12 12 22-25" stroke-width="6" stroke-linecap="round"></path></g><g transform="rotate(6 171 358)"><rect x="76" y="282" width="201" height="169" rx="26" fill="#252b3a"></rect><rect x="67" y="272" width="201" height="169" rx="26" fill="#ff78c5"></rect><path d="M95 408h28v-46H95zM140 408h28V333h-28zM185 408h28V300h-28z" fill="#fffdf5"></path><path d="m91 331 18-18 18 12 35-35" stroke-width="5" stroke-linecap="round"></path></g><g transform="rotate(-10 356 391)"><circle cx="368" cy="405" r="95" fill="#252b3a"></circle><circle cx="359" cy="394" r="95" fill="#ffd05b"></circle><path d="M330 369v13M375 369v13" stroke-width="9" stroke-linecap="round"></path><path d="M319 405q36 48 72 0" fill="#fffdf5"></path></g><path d="m455 349 11 21 23 4-17 17 2 23-20-11-22 9 4-23-15-18 23-2z" fill="#7041ed"></path><path d="m284 41 6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#ff78c5"></path><circle cx="507" cy="279" r="13" fill="#ff78c5"></circle><path d="m39 70 13-15M24 102l-19-5M420 67l18-23" stroke-linecap="round"></path><path d="M234 487q-32 17-10 36t35-1q14-17 32-1" stroke="#252b3a" stroke-width="7" stroke-linecap="round"></path></g></svg></div></div><div class="stats-strip">
+<div class="stat"><span class="shape-mark dot " aria-hidden="true"></span>
+<div>
+<strong data-copy-id="stats.users.value" class="stat-value">500k+</strong>
+<span data-copy-id="stats.users.label" class="stat-label">Active Users</span>
+<span data-copy-id="stats.users.trend" class="stat-trend">+12% this month</span>
+</div></div>
+<div class="stat"><span class="shape-mark arch " aria-hidden="true"></span>
+<div>
+<strong data-copy-id="stats.uptime.value" class="stat-value">99.99%</strong>
+<span data-copy-id="stats.uptime.label" class="stat-label">Uptime SLA</span>
+<span data-copy-id="stats.uptime.trend" class="stat-trend">Enterprise grade</span>
+</div></div>
+<div class="stat"><span class="shape-mark spark " aria-hidden="true"></span>
+<div>
+<strong data-copy-id="stats.support.value" class="stat-value">24/7</strong>
+<span data-copy-id="stats.support.label" class="stat-label">Support Access</span>
+<span data-copy-id="stats.support.trend" class="stat-trend">Global coverage</span>
+</div></div>
+<div class="stat"><span class="shape-mark leaf " aria-hidden="true"></span>
+<div>
+<strong data-copy-id="stats.savings.value" class="stat-value">$10M+</strong>
+<span data-copy-id="stats.savings.label" class="stat-label">Customer Savings</span>
+<span data-copy-id="stats.savings.trend" class="stat-trend">Annual total</span>
+</div></div>
+</div></section><div class="first-book">
+<section id="about" data-section="about" class="about">
+<div class="about-heading"><span class="shape-mark flower " aria-hidden="true"></span>
+<h2 data-copy-id="about.title">Experience the future of team collaboration with our unified, intelligent platform today.</h2>
+</div><div class="about-reading">
+<p data-copy-id="about.lead">Acme Platform centralizes your entire workflow into one intuitive interface, eliminating the need for disjointed tools. By harnessing the power of real-time data and smart automation, we empower your team to focus on high-impact innovation.</p>
+<p data-copy-id="about.body">Designed with scalability in mind, our infrastructure adapts seamlessly to your growing needs, ensuring performance never falters. Join a community of forward-thinking organizations that have redefined productivity and achieved unparalleled success with our comprehensive solution.</p>
+</div></section>
+<section id="features" data-section="features" class="features">
+<div class="section-heading">
+<h2 data-copy-id="features.title">Everything you need to succeed</h2>
+<div class="heading-ornament" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="feature-grid">
+<article class="feature feature-collaboration"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="8"></circle><circle cx="34" cy="18" r="8"></circle><path d="M5 42v-5a13 13 0 0 1 26 0v5M31 27a13 13 0 0 1 16 12v3"></path></svg></div><div>
+<h3 data-copy-id="features.collaboration.title">Real-time Collaboration</h3>
+<p data-copy-id="features.collaboration.body">Work together seamlessly with your team. Share updates, communicate instantly, and stay aligned on every project.</p>
+</div></article>
+<article class="feature feature-automation"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4 9 29h15l-4 19 24-28H29z"></path></svg></div><div>
+<h3 data-copy-id="features.automation.title">Smart Automation</h3>
+<p data-copy-id="features.automation.body">Automate repetitive tasks and workflows. Save hours every week and focus on what matters most to your business.</p>
+</div></article>
+<article class="feature feature-analytics"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 44V27h8v17M23 44V17h8v27M38 44V6h8v38"></path></svg></div><div>
+<h3 data-copy-id="features.analytics.title">Advanced Analytics</h3>
+<p data-copy-id="features.analytics.body">Get actionable insights with powerful reporting tools. Make data-driven decisions with confidence.</p>
+</div></article>
+<article class="feature feature-integrations"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m20 12-5-5M12 20l-5-5M37 31l6 6M31 37l6 6M9 26l17-17 8 8-17 17zM21 38l17-17 7 7-17 17z"></path></svg></div><div>
+<h3 data-copy-id="features.integrations.title">Seamless Integrations</h3>
+<p data-copy-id="features.integrations.body">Connect with your favorite tools. Works perfectly with your existing workflow and tech stack.</p>
+</div></article>
+<article class="feature feature-security"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5 7 13v12c0 12 19 22 19 22s19-10 19-22V13z"></path><path d="m16 25 7 7 13-15"></path></svg></div><div>
+<h3 data-copy-id="features.security.title">Enterprise Security</h3>
+<p data-copy-id="features.security.body">Bank-level encryption and security protocols. Your data is protected with industry-leading standards.</p>
+</div></article>
+<article class="feature feature-support"><div class="feature-icon"><svg viewBox="0 0 52 52" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 31V23a18 18 0 0 1 36 0v13c0 9-10 11-17 11"></path><rect x="5" y="25" width="9" height="15" rx="4"></rect><rect x="38" y="25" width="9" height="15" rx="4"></rect></svg></div><div>
+<h3 data-copy-id="features.support.title">24/7 Support</h3>
+<p data-copy-id="features.support.body">Get help whenever you need it. Our expert support team is always ready to assist you.</p>
+</div></article>
+</div></section>
+<section id="blog" data-section="blog" class="blog">
+<div class="section-heading">
+<h2 data-copy-id="blog.title">Latest Insights from the Acme Blog</h2>
+<span class="shape-mark spark " aria-hidden="true"></span>
+</div><div class="journal-grid">
+<article class="journal"><div class="journal-image">
+<img data-media-id="acme-gallery-4" src="/wireframe/acme/acme-gallery-4.webp" alt="Workbench with faceted product forms and geometric tools." width="1536" height="1024" loading="lazy">
+</div><div class="journal-copy">
+<p data-copy-id="blog.automation.date" class="journal-date">January 15, 2025</p>
+<h3 data-copy-id="blog.automation.title">Boosting Team Productivity with AI Automation</h3>
+<p data-copy-id="blog.automation.description" class="journal-description">Discover how Acme&#x27;s intelligent automation features can revolutionize your team&#x27;s workflow and free up valuable time for innovation.</p>
+<p data-copy-id="blog.automation.author" class="journal-author">Sarah Chen</p>
+</div></article>
+<article class="journal"><div class="journal-image">
+<img data-media-id="acme-feature-1" src="/wireframe/acme/acme-feature-1.webp" alt="Abstract product blocks and device on a clean workbench." width="512" height="512" loading="lazy">
+</div><div class="journal-copy">
+<p data-copy-id="blog.collaboration.date" class="journal-date">January 10, 2025</p>
+<h3 data-copy-id="blog.collaboration.title">The Future of Collaboration: Real-time &amp; Seamless</h3>
+<p data-copy-id="blog.collaboration.description" class="journal-description">Explore the power of real-time collaboration tools and how they are shaping the way modern teams connect, share, and achieve goals.</p>
+<p data-copy-id="blog.collaboration.author" class="journal-author">Marcus Rodriguez</p>
+</div></article>
+<article class="journal"><div class="journal-image">
+<img data-media-id="acme-cover-2" src="/wireframe/acme/acme-cover-2.webp" alt="Geometric skyline through office window with abstract device foreground." width="1536" height="1024" loading="lazy">
+</div><div class="journal-copy">
+<p data-copy-id="blog.infrastructure.date" class="journal-date">January 5, 2025</p>
+<h3 data-copy-id="blog.infrastructure.title">Scaling Your SaaS with Global Infrastructure</h3>
+<p data-copy-id="blog.infrastructure.description" class="journal-description">Learn the secrets to deploying your application globally, ensuring lightning-fast performance and unparalleled reliability for users everywhere.</p>
+<p data-copy-id="blog.infrastructure.author" class="journal-author">Elena Popov</p>
+</div></article>
+</div></section></div><div class="assembly-book">
+<section id="process" data-section="process" class="process">
+<div class="process-heading">
+<h2 data-copy-id="process.title">How Acme works</h2>
+<p data-copy-id="process.subtitle">Get up and running in minutes, not days.</p>
+</div><ol class="process-track">
+<li><span class="step-number" aria-hidden="true">1</span><div>
+<h3 data-copy-id="process.connect.title">Connect your data</h3>
+<p data-copy-id="process.connect.body">Integrate with your existing tools in one click. We support over 50+ major platforms out of the box.</p>
+</div></li>
+<li><span class="step-number" aria-hidden="true">2</span><div>
+<h3 data-copy-id="process.configure.title">Configure workflows</h3>
+<p data-copy-id="process.configure.body">Use our visual builder to set up your team&#x27;s processes. No coding required, just drag and drop.</p>
+</div></li>
+<li><span class="step-number" aria-hidden="true">3</span><div>
+<h3 data-copy-id="process.collaborate.title">Start collaborating</h3>
+<p data-copy-id="process.collaborate.body">Invite your team and start working together immediately. Track progress and measure results in real-time.</p>
+</div></li>
+</ol></section>
+<section id="benefits" data-section="benefits" class="benefits">
+<div class="benefits-heading">
+<h2 data-copy-id="benefits.title">Why teams choose Acme</h2>
+<div class="benefits-art" aria-hidden="true"><span class="benefit-piece piece-one"></span><span class="benefit-piece piece-two"></span><span class="benefit-piece piece-three"></span><span class="benefit-piece piece-four"></span></div></div><div class="benefit-grid">
+<article class="benefit"><span class="benefit-check" aria-hidden="true">✓</span>
+<h3 data-copy-id="benefits.time.title">Save time and resources</h3>
+<p data-copy-id="benefits.time.body">Reduce manual work by up to 60% with intelligent automation and streamlined processes.</p>
+</article>
+<article class="benefit"><span class="benefit-check" aria-hidden="true">✓</span>
+<h3 data-copy-id="benefits.productivity.title">Improve team productivity</h3>
+<p data-copy-id="benefits.productivity.body">Give your team the tools they need to collaborate effectively and deliver results faster.</p>
+</article>
+<article class="benefit"><span class="benefit-check" aria-hidden="true">✓</span>
+<h3 data-copy-id="benefits.scale.title">Scale with confidence</h3>
+<p data-copy-id="benefits.scale.body">Built to grow with your business. From startups to enterprises, Acme adapts to your needs.</p>
+</article>
+<article class="benefit"><span class="benefit-check" aria-hidden="true">✓</span>
+<h3 data-copy-id="benefits.organized.title">Stay organized</h3>
+<p data-copy-id="benefits.organized.body">Keep all your work in one place. No more scattered tools, lost files, or missed deadlines.</p>
+</article>
+</div></section></div>
+<section id="testimonials" data-section="testimonials" class="testimonials">
+<div class="section-heading">
+<h2 data-copy-id="testimonials.title">Trusted by innovative teams</h2>
+<span class="shape-mark flower " aria-hidden="true"></span>
+</div>
+<p data-copy-id="testimonials.subtitle" class="section-subtitle">See what our customers have to say about their experience with Acme Platform.</p>
+<div class="quote-grid">
+<figure class="quote"><span class="quote-symbol" aria-hidden="true">“</span>
+<blockquote data-copy-id="testimonials.sarah.quote">Acme has completely transformed how our team operates. We&#x27;ve seen a 40% increase in productivity since day one.</blockquote>
+<figcaption>
+<p data-copy-id="testimonials.sarah.author" class="quote-author">Sarah Chen</p>
+<p data-copy-id="testimonials.sarah.role" class="quote-role">Product Director at TechFlow</p>
+</figcaption></figure>
+<figure class="quote"><span class="quote-symbol" aria-hidden="true">“</span>
+<blockquote data-copy-id="testimonials.marcus.quote">The automation features alone are worth the price. It&#x27;s like having an extra team member working 24/7.</blockquote>
+<figcaption>
+<p data-copy-id="testimonials.marcus.author" class="quote-author">Marcus Rodriguez</p>
+<p data-copy-id="testimonials.marcus.role" class="quote-role">CTO at InnovateLab</p>
+</figcaption></figure>
+<figure class="quote"><span class="quote-symbol" aria-hidden="true">“</span>
+<blockquote data-copy-id="testimonials.elena.quote">Simple, intuitive, and powerful. The best project management tool we&#x27;ve used in years.</blockquote>
+<figcaption>
+<p data-copy-id="testimonials.elena.author" class="quote-author">Elena Popov</p>
+<p data-copy-id="testimonials.elena.role" class="quote-role">VP of Operations at CloudScale</p>
+</figcaption></figure>
+</div>
+<p data-copy-id="testimonials.note" class="fine-print">Illustrative quotes from fictional Acme customers.</p>
+</section><div class="comparison-book">
+<section id="pricing" data-section="pricing" class="pricing">
+<div class="pricing-heading"><div>
+<h2 data-copy-id="pricing.title">Simple, transparent pricing</h2>
+<p data-copy-id="pricing.subtitle" class="section-subtitle">Choose the plan that&#x27;s right for your team</p>
+</div><div class="trial-note"><span class="shape-mark dot " aria-hidden="true"></span>
+<p data-copy-id="pricing.billing">All plans include a 14-day free trial. No credit card required.</p>
+</div></div><div class="plan-stack">
+<article class="plan" data-plan="starter" data-selected="false"><div class="plan-intro"><div class="plan-name-row">
+<h3 data-copy-id="pricing.starter.name">Starter</h3>
+</div>
+<p data-copy-id="pricing.starter.description" class="plan-description">Perfect for small teams just getting started</p>
+<p data-copy-id="pricing.starter.price" class="plan-price">$29 USD / month</p>
+</div>
+<ul data-copy-list="pricing.starter.features" class="plan-features"><li>Up to 10 team members</li><li>5 GB storage</li><li>Basic integrations</li><li>Email support</li><li>Mobile apps</li><li>Basic analytics</li></ul>
+<div class="plan-control"><span class="plan-token" aria-hidden="true"></span>
+<button type="button" aria-pressed="false">
+<span data-copy-id="pricing.starter.action">Select Starter</span>
+<span class="select-icon" aria-hidden="true"></span></button></div></article>
+<article class="plan" data-plan="professional" data-selected="true"><div class="plan-intro"><div class="plan-name-row">
+<h3 data-copy-id="pricing.professional.name">Professional</h3>
+<span data-copy-id="pricing.professional.badge" class="plan-badge">Most popular</span>
+</div>
+<p data-copy-id="pricing.professional.description" class="plan-description">For growing teams that need more power</p>
+<p data-copy-id="pricing.professional.price" class="plan-price">$79 USD / month</p>
+</div>
+<ul data-copy-list="pricing.professional.features" class="plan-features"><li>Up to 50 team members</li><li>100 GB storage</li><li>Advanced integrations</li><li>Priority support</li><li>Mobile apps</li><li>Advanced analytics</li><li>Custom workflows</li><li>API access</li></ul>
+<div class="plan-control"><span class="plan-token" aria-hidden="true"></span>
+<button type="button" aria-pressed="true">
+<span data-copy-id="pricing.professional.action">Select Professional</span>
+<span class="select-icon" aria-hidden="true"></span></button></div></article>
+<article class="plan" data-plan="enterprise" data-selected="false"><div class="plan-intro"><div class="plan-name-row">
+<h3 data-copy-id="pricing.enterprise.name">Enterprise</h3>
+</div>
+<p data-copy-id="pricing.enterprise.description" class="plan-description">For organizations that need advanced features and support</p>
+<p data-copy-id="pricing.enterprise.price" class="plan-price">Custom pricing</p>
+</div>
+<ul data-copy-list="pricing.enterprise.features" class="plan-features"><li>Unlimited team members</li><li>Unlimited storage</li><li>All integrations</li><li>24/7 dedicated support</li><li>Mobile apps</li><li>Advanced analytics</li><li>Custom workflows</li><li>API access</li><li>SSO &amp; SAML</li><li>Advanced security</li><li>Dedicated account manager</li><li>Custom SLA</li></ul>
+<div class="plan-control"><span class="plan-token" aria-hidden="true"></span>
+<button type="button" aria-pressed="false">
+<span data-copy-id="pricing.enterprise.action">Select Enterprise</span>
+<span class="select-icon" aria-hidden="true"></span></button></div></article>
+</div><div class="pricing-notes"><p class="selection-status" data-copy-id="pricing.selection" data-template="{plan} selected for this demo. No account or payment is created." aria-live="polite">Professional selected for this demo. No account or payment is created.</p>
+<p data-copy-id="pricing.note" class="fine-print">Sample plans for this fictional product. No purchase or signup.</p>
+</div></section>
+<section id="faq" data-section="faq" class="faq">
+<div class="faq-heading">
+<h2 data-copy-id="faq.title">Frequently asked questions</h2>
+<span class="question-piece" aria-hidden="true">?</span></div><div class="disclosures">
+<details>
+<summary data-copy-id="faq.trial.question">How does the free trial work?</summary>
+<p data-copy-id="faq.trial.answer">Start your 14-day free trial with no credit card required. You&#x27;ll have full access to all features in your chosen plan. Cancel anytime during the trial period without being charged.</p>
+</details>
+<details>
+<summary data-copy-id="faq.plans.question">Can I change plans later?</summary>
+<p data-copy-id="faq.plans.answer">Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we&#x27;ll prorate any charges or credits to your account.</p>
+</details>
+<details>
+<summary data-copy-id="faq.payment.question">What payment methods do you accept?</summary>
+<p data-copy-id="faq.payment.answer">We accept all major credit cards (Visa, MasterCard, American Express), as well as PayPal and wire transfers for annual plans.</p>
+</details>
+<details>
+<summary data-copy-id="faq.security.question">Is my data secure?</summary>
+<p data-copy-id="faq.security.answer">Absolutely. We use bank-level 256-bit SSL encryption for all data transmission and storage. We&#x27;re also SOC 2 Type II certified and fully GDPR compliant.</p>
+</details>
+<details>
+<summary data-copy-id="faq.annual.question">Do you offer discounts for annual plans?</summary>
+<p data-copy-id="faq.annual.answer">Yes! Save 20% when you choose annual billing. You&#x27;ll be billed once per year instead of monthly, and the discount is automatically applied at checkout.</p>
+</details>
+<details>
+<summary data-copy-id="faq.support.question">What kind of support do you provide?</summary>
+<p data-copy-id="faq.support.answer">All plans include email support. Professional plans get priority support with faster response times. Enterprise customers receive 24/7 dedicated support with a dedicated account manager.</p>
+</details>
+<details open="open">
+<summary data-copy-id="faq.demo.question">Is Acme a real product?</summary>
+<p data-copy-id="faq.demo.answer">No. Acme is a fictional business platform used to compare design styles. Its features, figures, plans, articles, and testimonials are sample content.</p>
+</details>
+</div></section></div><div class="back-cover">
+<section id="closing" data-section="closing" class="closing">
+<div class="closing-confetti confetti-left" aria-hidden="true"><span class="shape-mark flower " aria-hidden="true"></span><span class="shape-mark leaf " aria-hidden="true"></span><span class="shape-mark spark " aria-hidden="true"></span></div><div class="closing-copy">
+<h2 data-copy-id="closing.title">Ready to transform your workflow?</h2>
+<p data-copy-id="closing.body">Join thousands of teams already using Acme Platform to work smarter and achieve more.</p>
+<div class="actions">
+<a class="button" href="#pricing" data-scroll="pricing"><span data-copy-id="closing.primary">Start free trial</span><span class="button-icon" aria-hidden="true">↗</span></a>
+<a class="button button-secondary" href="#process" data-scroll="process"><span data-copy-id="closing.secondary">Schedule a demo</span><span class="button-icon" aria-hidden="true">▷</span></a>
+</div></div><div class="closing-confetti confetti-right" aria-hidden="true"><span class="shape-mark arch " aria-hidden="true"></span><span class="shape-mark dot " aria-hidden="true"></span><span class="shape-mark spark " aria-hidden="true"></span></div></section>
+<section id="footer" data-section="footer" class="footer">
+<div class="footer-main"><div class="footer-company"><div class="brand-lockup"><span class="shape-mark flower " aria-hidden="true"></span><p data-copy-id="footer.brand" class="brand-name">Acme Inc.</p></div>
+<p data-copy-id="footer.description">Empowering teams to work smarter.</p>
+</div><div class="footer-groups">
+<div>
+<h3 data-copy-id="footer.product.title">Product</h3>
+<ul data-copy-list="footer.product.items" class=""><li>Features</li><li>Pricing</li><li>Security</li><li>Integrations</li><li>Changelog</li></ul>
+</div>
+<div>
+<h3 data-copy-id="footer.company.title">Company</h3>
+<ul data-copy-list="footer.company.items" class=""><li>About</li><li>Blog</li><li>Careers</li><li>Contact</li></ul>
+</div>
+<div>
+<h3 data-copy-id="footer.resources.title">Resources</h3>
+<ul data-copy-list="footer.resources.items" class=""><li>Documentation</li><li>Help Center</li><li>API Reference</li><li>Community</li></ul>
+</div>
+<div>
+<h3 data-copy-id="footer.legal.title">Legal</h3>
+<ul data-copy-list="footer.legal.items" class=""><li>Privacy Policy</li><li>Terms of Service</li><li>Cookie Policy</li><li>GDPR</li></ul>
+</div>
+</div></div><div class="footer-bottom"><div>
+<p data-copy-id="footer.copyright">© 2025 Acme Inc. All rights reserved.</p>
+<p data-copy-id="footer.note">Acme is a fictional company shown in this design demo.</p>
+</div>
+<ul data-copy-list="footer.social" class="social-names"><li>Twitter</li><li>LinkedIn</li><li>GitHub</li></ul>
+</div></section></div></main></div></div>
+</div><!--/$--></div></div></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-react-aria-top-layer="true"></section><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-vAW-5BEo.js","/assets/jsx-runtime-EIAPxkjE.js","/assets/compiler-runtime-BtRRNBst.js","/assets/react-dom-DNE3igIR.js","/assets/createServerFn-H19eHAdU.js","/assets/link-BMTPg6su.js","/assets/lazyRouteComponent-DYU2DSVW.js","/assets/useMatch-FaPpL8rP.js","/assets/useSelector-D7DY4J2N.js","/assets/with-selector-WjkaT7FU.js","/assets/useNavigate-BHJbaoch.js","/assets/auth-state-CvSUSDLV.js","/assets/ConvexAuthState-DgyYsjiM.js","/assets/site-DpDYpqJG.js","/assets/product-CVINRcVj.js","/assets/-meta-CRtrCs80.js","/assets/preload-helper-BLdHbfdN.js","/assets/cn-FREdMtAG.js","/assets/auth-paths-Bbu2fW7r.js","/assets/auth-search-BixQx6bu.js","/assets/fonts-Bg4yNgRx.js","/assets/faces-YMxFeL-C.js","/assets/contract-CQ8DJViy.js","/assets/faq-BD9eRC4F.js","/assets/document-d9AVZm_s.js","/assets/-content-B1Sh9H5n.js","/assets/pack-hydration-D0RfqBbA.js","/assets/catalogue-D6ZASp4N.js","/assets/prompts.generated-wZ79dLcN.js","/assets/fill-Dma0hG_c.js","/assets/marketing-BdQkqPRr.js","/assets/item-D1Ym-Iqr.js","/assets/catalogue-counts-BHoRZ6OQ.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-vAW-5BEo.js"}}],css:$R[8]=["/assets/index-DDDwzuy8.css"]},"/playful-geometric":$R[9]={preloads:$R[10]=["/assets/playful-geometric-DnHn94UW.js","/assets/native-screen-DzK9GtQX.js","/assets/hooks-DydqBhZ1.js"],css:$R[11]=["/assets/playful-geometric-DBjnNadk.css"]}}},matches:$R[12]=[$R[13]={i:"__root__#",u:1794118555438,s:"success",ssr:!0},$R[14]={i:"#playful-geometric#playful-geometric",u:1794118555438,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-vAW-5BEo.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>

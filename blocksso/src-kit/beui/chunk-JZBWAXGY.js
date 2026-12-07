@@ -1,0 +1,1 @@
+import{c as i}from"./chunk-SRQJFCC4.js";var r=i({name:"Tick",duration:.02,vary:.02,room:0,build:e=>{e.click({freq:5e3,q:3,decay:.0025,gain:.4}),e.strike({freq:3400,material:"metal",decay:.01,gain:.32})}});export{r as a};

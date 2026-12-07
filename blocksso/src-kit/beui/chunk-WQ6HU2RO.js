@@ -1,0 +1,1 @@
+import{c as o}from"./chunk-SRQJFCC4.js";var n=o({name:"Swipe",duration:.12,vary:.04,room:.1,build:e=>{e.noise({filter:"bandpass",freq:1600,to:600,q:.8,decay:.1,gain:.45}),e.tone({freq:380,to:160,attack:.005,decay:.08,gain:.25})}});export{n as a};

@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-SRQJFCC4.js";var n=e({name:"Open",duration:.2,room:.2,build:a=>{a.noise({freq:600,to:2600,q:1.2,attack:.035,decay:.11,gain:.75}),a.noise({freq:4500,to:6e3,q:1,attack:.03,decay:.07,gain:.05}),a.strike({freq:1320,material:"glass",at:.05,decay:.07,gain:.12})}});export{n as a};

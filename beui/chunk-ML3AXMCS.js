@@ -1,0 +1,1 @@
+import{e as o}from"./chunk-UMFAEJTP.js";var i=o({name:"Close",duration:.16,room:.18,build:e=>{e.noise({freq:2600,to:700,q:1.2,attack:.012,decay:.09,gain:.7}),e.click({freq:1400,q:1.2,at:.05,decay:.006,gain:.2}),e.strike({freq:260,material:"wood",bend:1.2,at:.05,decay:.045,gain:.3})}});export{i as a};

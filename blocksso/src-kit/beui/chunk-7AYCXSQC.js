@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-SRQJFCC4.js";var n=e({name:"Navigate",duration:.1,vary:.03,room:.15,build:a=>{a.noise({freq:1e3,to:3600,q:.7,attack:.025,decay:.06,gain:.55}),a.noise({freq:5500,q:1,attack:.02,decay:.04,gain:.04}),a.click({freq:2400,q:1.2,at:.055,decay:.004,gain:.08})}});export{n as a};

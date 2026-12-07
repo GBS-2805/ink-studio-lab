@@ -1,0 +1,1 @@
+import{c as a}from"./chunk-SRQJFCC4.js";var i=a({name:"Error",duration:.35,room:.15,build:e=>{for(let[o,r,n]of[[0,330,.12],[.1,262,.2]])e.click({freq:1200,q:1,at:o,decay:.006,gain:.28}),e.strike({freq:r,material:"wood",bend:1.08,at:o,decay:n,gain:.5}),e.tone({freq:r*1.012,at:o,decay:n*.8,gain:.18}),e.tone({freq:r/2,bend:1.2,at:o,decay:n*.5,gain:.22})}});export{i as a};

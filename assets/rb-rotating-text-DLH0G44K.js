@@ -1,0 +1,4 @@
+import{r,j as s}from"./WakeSlider-BJsD2Vhc.js";const m=`
+@keyframes rb-rot-in{from{transform:translateY(105%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes rb-rot-out{from{transform:translateY(0);opacity:1}to{transform:translateY(-105%);opacity:0}}
+`,h=({text:l="design, motion, shaders, kit",every:a=1.8,ink:c="#17181A"})=>{const t=(l||"design").split(",").map(e=>e.trim()).filter(Boolean),[n,p]=r.useState(0),[o,i]=r.useState(!1);return r.useEffect(()=>{const e=setInterval(()=>{i(!0),setTimeout(()=>{p(f=>f+1),i(!1)},420)},Math.max(900,(a||1.8)*1e3));return()=>clearInterval(e)},[a,t.length]),s.jsxs("span",{style:{display:"inline-block",overflow:"hidden",padding:"4px 2px",height:"1.45em"},children:[s.jsx("style",{children:m}),s.jsx("span",{style:{display:"inline-block",fontSize:34,fontWeight:800,color:c,whiteSpace:"pre",animation:`${o?"rb-rot-out":"rb-rot-in"} .42s cubic-bezier(.2,.7,.3,1)`},children:t[n%t.length]},`${n}-${o}`)]})};export{h as default};

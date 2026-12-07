@@ -1,0 +1,1 @@
+import{c as e}from"./chunk-NIEOTFV2.js";import{a}from"./chunk-PQDB42EG.js";import{c as n}from"./chunk-UUF7SXWS.js";var o=n(a(),1),s=o.createContext(void 0);function c(r){let t=o.useContext(s);if(t===void 0&&!r)throw new Error(e(69));return t}export{c as a};

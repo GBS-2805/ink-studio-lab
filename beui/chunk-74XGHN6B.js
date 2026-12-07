@@ -1,0 +1,1 @@
+import{e}from"./chunk-UMFAEJTP.js";var i=e({name:"Tap",duration:.08,vary:.04,room:.1,build:a=>{a.click({freq:3600,q:1.6,decay:.004,gain:.55}),a.strike({freq:2150,material:"glass",decay:.04,gain:.32}),a.strike({freq:210,material:"wood",bend:1.25,decay:.03,gain:.45})}});export{i as a};

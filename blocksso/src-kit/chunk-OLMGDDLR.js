@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-NIEOTFV2.js";import{a as c}from"./chunk-WZQJMJCO.js";var a=n.useInsertionEffect,r=a&&a!==n.useLayoutEffect?a:e=>e();function i(e){let t=c(o).current;return t.next=e,r(t.effect),t.trampoline}function o(){let e={next:void 0,callback:l,trampoline:(...t)=>e.callback?.(...t),effect:()=>{e.callback=e.next}};return e}function l(){}export{i as a};

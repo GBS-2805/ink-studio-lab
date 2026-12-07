@@ -1,0 +1,1 @@
+import{a as p}from"./chunk-JWLVKNQW.js";import{c as o}from"./chunk-VIERP3VT.js";var r=o(p());function u(){let e=(0,r.useRef)(null);return(0,r.useMemo)(()=>({start:(t,n)=>{e.current={pointerType:t.pointerType,state:n}},take:()=>{let t=e.current;return e.current=null,t},drop:()=>{e.current=null}}),[])}export{u as a};

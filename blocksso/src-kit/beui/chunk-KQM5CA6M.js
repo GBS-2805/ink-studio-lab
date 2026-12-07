@@ -1,0 +1,1 @@
+import{c as i}from"./chunk-SRQJFCC4.js";var n=i({name:"Dismiss",duration:.14,room:.1,build:o=>{o.noise({filter:"bandpass",freq:2200,to:500,q:.9,decay:.09,gain:.5}),o.tone({freq:620,to:180,decay:.08,gain:.3})}});export{n as a};

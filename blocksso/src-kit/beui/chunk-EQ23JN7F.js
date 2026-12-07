@@ -1,0 +1,1 @@
+import{a as h}from"./chunk-S6HXNMMG.js";import{b as r,c as t}from"./chunk-VIERP3VT.js";var i={};r(i,{ThemeProvider:()=>c,useTheme:()=>m});var e=t(h());function m(){return{theme:"light",setTheme(){},themes:[],resolvedTheme:"light"}}var c=({children:o})=>(0,e.jsx)(e.Fragment,{children:o});export{m as a,i as b};

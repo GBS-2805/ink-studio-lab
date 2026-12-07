@@ -1,0 +1,1 @@
+import{f as n}from"./chunk-22ZVYT54.js";import{a as u}from"./chunk-JWLVKNQW.js";import{c as o}from"./chunk-VIERP3VT.js";var r=o(u());function c(){let t=(0,r.useRef)(new Set);return(0,r.useMemo)(()=>({enter:e=>n(e)?(t.current.delete(e.pointerId),!0):(t.current.add(e.pointerId),!1),leave:e=>!t.current.delete(e.pointerId)&&e.pointerType!=="touch"}),[])}export{c as a};

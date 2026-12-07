@@ -1,0 +1,1 @@
+import{a as l}from"./chunk-YMMV4RNZ.js";import{c as t}from"./chunk-UUF7SXWS.js";var e=t(l());function a({fill:r,priority:i,...o}){return(0,e.jsx)("img",{...o,alt:o.alt??"",loading:o.loading??"lazy"})}export{a as default};

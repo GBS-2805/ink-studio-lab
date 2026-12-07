@@ -1,0 +1,459 @@
+<!DOCTYPE html><html data-app-hydrated="false" class="size-full min-h-screen" dir="ltr" lang="en"><head><meta charSet="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link rel="stylesheet" href="/assets/index-DDDwzuy8.css" data-precedence="default"/><link rel="stylesheet" href="/assets/monochrome-BO-dGB-d.css" data-precedence="default"/><title>Monochrome landing page | DesignPrompts</title><meta content="A stark editorial system in pure black and white with no accent colour. Dramatic contrast, oversized serif type and precise geometric layouts give it the austerity of a fashion editorial or an architecture portfolio." name="description"/><meta content="Monochrome landing page | DesignPrompts" property="og:title"/><meta content="A stark editorial system in pure black and white with no accent colour. Dramatic contrast, oversized serif type and precise geometric layouts give it the austerity of a fashion editorial or an architecture portfolio." property="og:description"/><meta content="DesignPrompts" property="og:site_name"/><meta content="website" property="og:type"/><meta content="https://designprompts.dev/og.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="DesignPrompts social preview" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Monochrome landing page | DesignPrompts" name="twitter:title"/><meta content="A stark editorial system in pure black and white with no accent colour. Dramatic contrast, oversized serif type and precise geometric layouts give it the austerity of a fashion editorial or an architecture portfolio." name="twitter:description"/><meta content="https://designprompts.dev/og.png" name="twitter:image"/><meta content="DesignPrompts social preview" name="twitter:image:alt"/><meta content="index, follow" name="robots"/><meta content="https://designprompts.dev/monochrome" property="og:url"/><link rel="modulepreload" href="/assets/index-vAW-5BEo.js"/><link rel="modulepreload" href="/assets/jsx-runtime-EIAPxkjE.js"/><link rel="modulepreload" href="/assets/compiler-runtime-BtRRNBst.js"/><link rel="modulepreload" href="/assets/react-dom-DNE3igIR.js"/><link rel="modulepreload" href="/assets/createServerFn-H19eHAdU.js"/><link rel="modulepreload" href="/assets/link-BMTPg6su.js"/><link rel="modulepreload" href="/assets/lazyRouteComponent-DYU2DSVW.js"/><link rel="modulepreload" href="/assets/useMatch-FaPpL8rP.js"/><link rel="modulepreload" href="/assets/useSelector-D7DY4J2N.js"/><link rel="modulepreload" href="/assets/with-selector-WjkaT7FU.js"/><link rel="modulepreload" href="/assets/useNavigate-BHJbaoch.js"/><link rel="modulepreload" href="/assets/auth-state-CvSUSDLV.js"/><link rel="modulepreload" href="/assets/ConvexAuthState-DgyYsjiM.js"/><link rel="modulepreload" href="/assets/site-DpDYpqJG.js"/><link rel="modulepreload" href="/assets/product-CVINRcVj.js"/><link rel="modulepreload" href="/assets/-meta-CRtrCs80.js"/><link rel="modulepreload" href="/assets/preload-helper-BLdHbfdN.js"/><link rel="modulepreload" href="/assets/cn-FREdMtAG.js"/><link rel="modulepreload" href="/assets/auth-paths-Bbu2fW7r.js"/><link rel="modulepreload" href="/assets/auth-search-BixQx6bu.js"/><link rel="modulepreload" href="/assets/fonts-Bg4yNgRx.js"/><link rel="modulepreload" href="/assets/faces-YMxFeL-C.js"/><link rel="modulepreload" href="/assets/contract-CQ8DJViy.js"/><link rel="modulepreload" href="/assets/faq-BD9eRC4F.js"/><link rel="modulepreload" href="/assets/document-d9AVZm_s.js"/><link rel="modulepreload" href="/assets/-content-B1Sh9H5n.js"/><link rel="modulepreload" href="/assets/pack-hydration-D0RfqBbA.js"/><link rel="modulepreload" href="/assets/catalogue-D6ZASp4N.js"/><link rel="modulepreload" href="/assets/prompts.generated-wZ79dLcN.js"/><link rel="modulepreload" href="/assets/fill-Dma0hG_c.js"/><link rel="modulepreload" href="/assets/marketing-BdQkqPRr.js"/><link rel="modulepreload" href="/assets/item-D1Ym-Iqr.js"/><link rel="modulepreload" href="/assets/catalogue-counts-BHoRZ6OQ.js"/><link rel="modulepreload" href="/assets/monochrome-CJqSGPAd.js"/><link rel="modulepreload" href="/assets/native-screen-DzK9GtQX.js"/><link rel="modulepreload" href="/assets/hooks-DydqBhZ1.js"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/manifest.webmanifest" rel="manifest"/><link href="https://designprompts.dev/monochrome" rel="canonical"/><link href="https://designprompts.dev/blog/feed.xml" rel="alternate" type="application/rss+xml" title="DesignPrompts blog"/></head><body><!--$--><div class="flex h-dvh flex-col bg-background text-foreground"><div class="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2 text-sm"><p class="min-w-0 truncate font-semibold">Monochrome</p><div class="flex min-w-0 max-w-full flex-wrap items-center gap-x-4 gap-y-2"><a data-hook="native-style.pack" href="/landingkit/monochrome" class="underline">Browse Monochrome components</a><a data-hook="native-style.pro" href="/pricing" class="pill-pro cursor-pointer transition-[box-shadow,scale] duration-150 ease-expo">Get Pro</a></div></div><div class="flex min-h-0 flex-1 flex-col overflow-hidden bg-card"><div class="flex shrink-0 items-center gap-3 border-b px-3 py-2 text-xs text-muted-foreground"><span>Fictional Acme demo</span><label class="ml-auto flex shrink-0 items-center gap-2">Section<select aria-label="Preview section" data-hook="preview.section" class="rounded border bg-card px-2 py-1 text-foreground"><option value="hero" selected="">hero</option><option value="about">about</option><option value="features">features</option><option value="blog">blog</option><option value="process">process</option><option value="benefits">benefits</option><option value="testimonials">testimonials</option><option value="pricing">pricing</option><option value="faq">faq</option><option value="closing">closing</option><option value="footer">footer</option></select></label></div><div data-hook="preview.page" data-preview-host="native" data-preview-scroll="true" class="min-h-0 flex-1 overflow-auto overscroll-contain" style="container-type:inline-size;container-name:native-preview;isolation:isolate;height:80dvh"><!--$--><div><div class="mono" data-native-style="monochrome">
+
+<section class="mono-hero" id="hero" data-section="hero" tabindex="-1">
+  <header class="mono-nav">
+    <div class="mono-nav-inner">
+      <span class="mono-brand" data-copy-id="brand">Acme</span>
+      <nav>
+        <ul data-copy-list="navigation">
+          <li><a href="#features" data-scroll>Features</a></li>
+          <li><a href="#pricing" data-scroll>Pricing</a></li>
+          <li><a href="#about" data-scroll>About</a></li>
+          <li><a href="#blog" data-scroll>Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mono-title-page">
+    <h1 data-copy-id="hero.title">Transform the way your team works</h1>
+    <div class="mono-hero-row">
+      <div class="mono-hero-main">
+        <p class="mono-lead" data-copy-id="hero.description">Acme Platform brings your team together with powerful tools designed to streamline workflows, boost productivity, and drive results.</p>
+        <div class="mono-actions">
+          <a class="mono-button mono-button--primary" href="#pricing" data-scroll data-copy-id="hero.primary">Start free trial</a>
+          <a class="mono-button" href="#process" data-scroll data-copy-id="hero.secondary">Watch demo</a>
+        </div>
+      </div>
+      <p class="mono-hero-trust" data-copy-id="hero.trust">Join 50,000+ teams already using Acme</p>
+    </div>
+  </div>
+
+  <ul class="mono-figures">
+    <li>
+      <span class="mono-figure-value" data-copy-id="stats.users.value">500k+</span>
+      <span class="mono-figure-label" data-copy-id="stats.users.label">Active Users</span>
+      <span class="mono-figure-trend" data-copy-id="stats.users.trend">+12% this month</span>
+    </li>
+    <li>
+      <span class="mono-figure-value" data-copy-id="stats.uptime.value">99.99%</span>
+      <span class="mono-figure-label" data-copy-id="stats.uptime.label">Uptime SLA</span>
+      <span class="mono-figure-trend" data-copy-id="stats.uptime.trend">Enterprise grade</span>
+    </li>
+    <li>
+      <span class="mono-figure-value" data-copy-id="stats.support.value">24/7</span>
+      <span class="mono-figure-label" data-copy-id="stats.support.label">Support Access</span>
+      <span class="mono-figure-trend" data-copy-id="stats.support.trend">Global coverage</span>
+    </li>
+    <li>
+      <span class="mono-figure-value" data-copy-id="stats.savings.value">$10M+</span>
+      <span class="mono-figure-label" data-copy-id="stats.savings.label">Customer Savings</span>
+      <span class="mono-figure-trend" data-copy-id="stats.savings.trend">Annual total</span>
+    </li>
+  </ul>
+</section>
+
+<section class="mono-band mono-about" id="about" data-section="about" tabindex="-1">
+  <div class="mono-rail"></div>
+  <div class="mono-main">
+    <h2 data-copy-id="about.title">Experience the future of team collaboration with our unified, intelligent platform today.</h2>
+    <div class="mono-about-text">
+      <p class="mono-lead" data-copy-id="about.lead">Acme Platform centralizes your entire workflow into one intuitive interface, eliminating the need for disjointed tools. By harnessing the power of real-time data and smart automation, we empower your team to focus on high-impact innovation.</p>
+      <p data-copy-id="about.body">Designed with scalability in mind, our infrastructure adapts seamlessly to your growing needs, ensuring performance never falters. Join a community of forward-thinking organizations that have redefined productivity and achieved unparalleled success with our comprehensive solution.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mono-band mono-features" id="features" data-section="features" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="features.title">Everything you need to succeed</h2>
+  </div>
+  <div class="mono-main">
+    <ul class="mono-grid mono-grid--3">
+      <li>
+        <h3 data-copy-id="features.collaboration.title">Real-time Collaboration</h3>
+        <p data-copy-id="features.collaboration.body">Work together seamlessly with your team. Share updates, communicate instantly, and stay aligned on every project.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="features.automation.title">Smart Automation</h3>
+        <p data-copy-id="features.automation.body">Automate repetitive tasks and workflows. Save hours every week and focus on what matters most to your business.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="features.analytics.title">Advanced Analytics</h3>
+        <p data-copy-id="features.analytics.body">Get actionable insights with powerful reporting tools. Make data-driven decisions with confidence.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="features.integrations.title">Seamless Integrations</h3>
+        <p data-copy-id="features.integrations.body">Connect with your favorite tools. Works perfectly with your existing workflow and tech stack.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="features.security.title">Enterprise Security</h3>
+        <p data-copy-id="features.security.body">Bank-level encryption and security protocols. Your data is protected with industry-leading standards.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="features.support.title">24/7 Support</h3>
+        <p data-copy-id="features.support.body">Get help whenever you need it. Our expert support team is always ready to assist you.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="mono-band mono-blog" id="blog" data-section="blog" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="blog.title">Latest Insights from the Acme Blog</h2>
+  </div>
+  <div class="mono-main">
+    <ul class="mono-plates">
+      <li>
+        <article class="mono-plate">
+          <img class="mono-plate-image mono-plate-image--automation" data-media-id="acme-gallery-2" src="/wireframe/acme/acme-gallery-2.webp" alt="Geometric office interior with desk, device and plant." width="1536" height="1024">
+          <div class="mono-plate-text">
+            <p class="mono-caption"><time datetime="2025-01-15" data-copy-id="blog.automation.date">January 15, 2025</time><span data-copy-id="blog.automation.author">Sarah Chen</span></p>
+            <h3 data-copy-id="blog.automation.title">Boosting Team Productivity with AI Automation</h3>
+            <p data-copy-id="blog.automation.description">Discover how Acme's intelligent automation features can revolutionize your team's workflow and free up valuable time for innovation.</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="mono-plate">
+          <img class="mono-plate-image mono-plate-image--collaboration" data-media-id="acme-gallery-6" src="/wireframe/acme/acme-gallery-6.webp" alt="Park table with abstract product blocks and a small plant." width="512" height="512">
+          <div class="mono-plate-text">
+            <p class="mono-caption"><time datetime="2025-01-10" data-copy-id="blog.collaboration.date">January 10, 2025</time><span data-copy-id="blog.collaboration.author">Marcus Rodriguez</span></p>
+            <h3 data-copy-id="blog.collaboration.title">The Future of Collaboration: Real-time &amp; Seamless</h3>
+            <p data-copy-id="blog.collaboration.description">Explore the power of real-time collaboration tools and how they are shaping the way modern teams connect, share, and achieve goals.</p>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="mono-plate">
+          <img class="mono-plate-image mono-plate-image--infrastructure" data-media-id="acme-cover-2" src="/wireframe/acme/acme-cover-2.webp" alt="Geometric skyline through office window with abstract device foreground." width="1536" height="1024">
+          <div class="mono-plate-text">
+            <p class="mono-caption"><time datetime="2025-01-05" data-copy-id="blog.infrastructure.date">January 5, 2025</time><span data-copy-id="blog.infrastructure.author">Elena Popov</span></p>
+            <h3 data-copy-id="blog.infrastructure.title">Scaling Your SaaS with Global Infrastructure</h3>
+            <p data-copy-id="blog.infrastructure.description">Learn the secrets to deploying your application globally, ensuring lightning-fast performance and unparalleled reliability for users everywhere.</p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="mono-band mono-process" id="process" data-section="process" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="process.title">How Acme works</h2>
+    <p class="mono-sub" data-copy-id="process.subtitle">Get up and running in minutes, not days.</p>
+  </div>
+  <div class="mono-main">
+    <ol class="mono-steps">
+      <li>
+        <span class="mono-step" aria-hidden="true">01</span>
+        <div>
+          <h3 data-copy-id="process.connect.title">Connect your data</h3>
+          <p data-copy-id="process.connect.body">Integrate with your existing tools in one click. We support over 50+ major platforms out of the box.</p>
+        </div>
+      </li>
+      <li>
+        <span class="mono-step" aria-hidden="true">02</span>
+        <div>
+          <h3 data-copy-id="process.configure.title">Configure workflows</h3>
+          <p data-copy-id="process.configure.body">Use our visual builder to set up your team's processes. No coding required, just drag and drop.</p>
+        </div>
+      </li>
+      <li>
+        <span class="mono-step" aria-hidden="true">03</span>
+        <div>
+          <h3 data-copy-id="process.collaborate.title">Start collaborating</h3>
+          <p data-copy-id="process.collaborate.body">Invite your team and start working together immediately. Track progress and measure results in real-time.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="mono-band mono-benefits" id="benefits" data-section="benefits" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="benefits.title">Why teams choose Acme</h2>
+  </div>
+  <div class="mono-main">
+    <ul class="mono-grid mono-grid--4">
+      <li>
+        <h3 data-copy-id="benefits.time.title">Save time and resources</h3>
+        <p data-copy-id="benefits.time.body">Reduce manual work by up to 60% with intelligent automation and streamlined processes.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="benefits.productivity.title">Improve team productivity</h3>
+        <p data-copy-id="benefits.productivity.body">Give your team the tools they need to collaborate effectively and deliver results faster.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="benefits.scale.title">Scale with confidence</h3>
+        <p data-copy-id="benefits.scale.body">Built to grow with your business. From startups to enterprises, Acme adapts to your needs.</p>
+      </li>
+      <li>
+        <h3 data-copy-id="benefits.organized.title">Stay organized</h3>
+        <p data-copy-id="benefits.organized.body">Keep all your work in one place. No more scattered tools, lost files, or missed deadlines.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="mono-band mono-testimonials" id="testimonials" data-section="testimonials" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="testimonials.title">Trusted by innovative teams</h2>
+    <p class="mono-sub" data-copy-id="testimonials.subtitle">See what our customers have to say about their experience with Acme Platform.</p>
+    <p class="mono-note" data-copy-id="testimonials.note">Illustrative quotes from fictional Acme customers.</p>
+  </div>
+  <div class="mono-main">
+    <ul class="mono-grid mono-grid--3 mono-quotes">
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.sarah.quote">Acme has completely transformed how our team operates. We've seen a 40% increase in productivity since day one.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-5" data-media-role="testimonials.sarah" src="/wireframe/people/people-face-5.webp" alt="Older adult with medium brown skin, short silver hair, green plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.sarah.author">Sarah Chen</span>
+              <span class="mono-role" data-copy-id="testimonials.sarah.role">Product Director at TechFlow</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.marcus.quote">The automation features alone are worth the price. It's like having an extra team member working 24/7.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-2" data-media-role="testimonials.marcus" src="/wireframe/people/people-face-2.webp" alt="Older adult with light skin, short gray hair, ochre plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.marcus.author">Marcus Rodriguez</span>
+              <span class="mono-role" data-copy-id="testimonials.marcus.role">CTO at InnovateLab</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.elena.quote">Simple, intuitive, and powerful. The best project management tool we've used in years.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-1" data-media-role="testimonials.elena" src="/wireframe/people/people-face-1.webp" alt="Young adult with warm brown skin, short dark hair, teal plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.elena.author">Elena Popov</span>
+              <span class="mono-role" data-copy-id="testimonials.elena.role">VP of Operations at CloudScale</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.david.quote">Stability is unmatched. We migrated our entire infrastructure in less than a week with zero downtime.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-4" data-media-role="testimonials.david" src="/wireframe/people/people-face-4.webp" alt="Adult with medium olive skin, short wavy hair, orange plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.david.author">David Kim</span>
+              <span class="mono-role" data-copy-id="testimonials.david.role">DevOps Lead at CloudNet</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.jessica.quote">Scaled with us from day one. From 10 users to 10,000, Acme never skipped a beat.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-3" data-media-role="testimonials.jessica" src="/wireframe/people/people-face-3.webp" alt="Adult with deep brown skin, close-cropped hair, blue plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.jessica.author">Jessica Wu</span>
+              <span class="mono-role" data-copy-id="testimonials.jessica.role">Founder at StartUp X</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <blockquote><p data-copy-id="testimonials.alex.quote">The analytics are a game changer. We finally have clear visibility into our team's performance.</p></blockquote>
+          <figcaption>
+            <img data-media-id="people-face-6" data-media-role="testimonials.alex" src="/wireframe/people/people-face-6.webp" alt="Young adult with light tan skin, dark bob haircut, red plain shirt." width="307" height="307">
+            <span class="mono-attribution">
+              <span class="mono-name" data-copy-id="testimonials.alex.author">Alex Thompson</span>
+              <span class="mono-role" data-copy-id="testimonials.alex.role">Product Manager at Enterprise Corp</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="mono-band mono-band--inverted mono-pricing" id="pricing" data-section="pricing" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="pricing.title">Simple, transparent pricing</h2>
+    <p class="mono-sub" data-copy-id="pricing.subtitle">Choose the plan that's right for your team</p>
+    <p class="mono-billing" data-copy-id="pricing.billing">All plans include a 14-day free trial. No credit card required.</p>
+    <p class="mono-note" data-copy-id="pricing.note">Sample plans for this fictional product. No purchase or signup.</p>
+  </div>
+  <div class="mono-main">
+    <ul class="mono-plans">
+      <li class="mono-plan">
+        <h3 data-copy-id="pricing.starter.name">Starter</h3>
+        <p class="mono-plan-desc" data-copy-id="pricing.starter.description">Perfect for small teams just getting started</p>
+        <p class="mono-price" data-copy-id="pricing.starter.price"><span class="mono-price-figure">$29</span><span class="mono-price-unit"> USD / month</span></p>
+        <ul class="mono-plan-features" data-copy-list="pricing.starter.features">
+          <li>Up to 10 team members</li>
+          <li>5 GB storage</li>
+          <li>Basic integrations</li>
+          <li>Email support</li>
+          <li>Mobile apps</li>
+          <li>Basic analytics</li>
+        </ul>
+        <button type="button" class="mono-button" data-plan="starter" data-plan-name="Starter" aria-pressed="false" data-copy-id="pricing.starter.action">Select Starter</button>
+      </li>
+      <li class="mono-plan mono-plan--featured">
+        <h3 data-copy-id="pricing.professional.name">Professional</h3>
+        <p class="mono-badge" data-copy-id="pricing.professional.badge">Most popular</p>
+        <p class="mono-plan-desc" data-copy-id="pricing.professional.description">For growing teams that need more power</p>
+        <p class="mono-price" data-copy-id="pricing.professional.price"><span class="mono-price-figure">$79</span><span class="mono-price-unit"> USD / month</span></p>
+        <ul class="mono-plan-features" data-copy-list="pricing.professional.features">
+          <li>Up to 50 team members</li>
+          <li>100 GB storage</li>
+          <li>Advanced integrations</li>
+          <li>Priority support</li>
+          <li>Mobile apps</li>
+          <li>Advanced analytics</li>
+          <li>Custom workflows</li>
+          <li>API access</li>
+        </ul>
+        <button type="button" class="mono-button" data-plan="professional" data-plan-name="Professional" aria-pressed="true" data-copy-id="pricing.professional.action">Select Professional</button>
+      </li>
+      <li class="mono-plan">
+        <h3 data-copy-id="pricing.enterprise.name">Enterprise</h3>
+        <p class="mono-plan-desc" data-copy-id="pricing.enterprise.description">For organizations that need advanced features and support</p>
+        <p class="mono-price mono-price--custom" data-copy-id="pricing.enterprise.price">Custom pricing</p>
+        <ul class="mono-plan-features" data-copy-list="pricing.enterprise.features">
+          <li>Unlimited team members</li>
+          <li>Unlimited storage</li>
+          <li>All integrations</li>
+          <li>24/7 dedicated support</li>
+          <li>Mobile apps</li>
+          <li>Advanced analytics</li>
+          <li>Custom workflows</li>
+          <li>API access</li>
+          <li>SSO &amp; SAML</li>
+          <li>Advanced security</li>
+          <li>Dedicated account manager</li>
+          <li>Custom SLA</li>
+        </ul>
+        <button type="button" class="mono-button" data-plan="enterprise" data-plan-name="Enterprise" aria-pressed="false" data-copy-id="pricing.enterprise.action">Select Enterprise</button>
+      </li>
+    </ul>
+    <p class="mono-status" role="status" data-copy-id="pricing.selection" data-template="{plan} selected for this demo. No account or payment is created.">Professional selected for this demo. No account or payment is created.</p>
+  </div>
+</section>
+
+<section class="mono-band mono-faq" id="faq" data-section="faq" tabindex="-1">
+  <div class="mono-rail">
+    <h2 data-copy-id="faq.title">Frequently asked questions</h2>
+  </div>
+  <div class="mono-main">
+    <div class="mono-faq-list">
+      <details>
+        <summary data-copy-id="faq.trial.question"><span class="mono-question">How does the free trial work?</span></summary>
+        <p data-copy-id="faq.trial.answer">Start your 14-day free trial with no credit card required. You'll have full access to all features in your chosen plan. Cancel anytime during the trial period without being charged.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.plans.question"><span class="mono-question">Can I change plans later?</span></summary>
+        <p data-copy-id="faq.plans.answer">Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any charges or credits to your account.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.payment.question"><span class="mono-question">What payment methods do you accept?</span></summary>
+        <p data-copy-id="faq.payment.answer">We accept all major credit cards (Visa, MasterCard, American Express), as well as PayPal and wire transfers for annual plans.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.security.question"><span class="mono-question">Is my data secure?</span></summary>
+        <p data-copy-id="faq.security.answer">Absolutely. We use bank-level 256-bit SSL encryption for all data transmission and storage. We're also SOC 2 Type II certified and fully GDPR compliant.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.annual.question"><span class="mono-question">Do you offer discounts for annual plans?</span></summary>
+        <p data-copy-id="faq.annual.answer">Yes! Save 20% when you choose annual billing. You'll be billed once per year instead of monthly, and the discount is automatically applied at checkout.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.support.question"><span class="mono-question">What kind of support do you provide?</span></summary>
+        <p data-copy-id="faq.support.answer">All plans include email support. Professional plans get priority support with faster response times. Enterprise customers receive 24/7 dedicated support with a dedicated account manager.</p>
+      </details>
+      <details>
+        <summary data-copy-id="faq.demo.question"><span class="mono-question">Is Acme a real product?</span></summary>
+        <p data-copy-id="faq.demo.answer">No. Acme is a fictional business platform used to compare design styles. Its features, figures, plans, articles, and testimonials are sample content.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="mono-closing" id="closing" data-section="closing" tabindex="-1">
+  <div class="mono-closing-inner">
+    <h2 data-copy-id="closing.title">Ready to transform your workflow?</h2>
+    <div class="mono-closing-row">
+      <p class="mono-lead" data-copy-id="closing.body">Join thousands of teams already using Acme Platform to work smarter and achieve more.</p>
+      <div class="mono-actions">
+        <a class="mono-button mono-button--primary" href="#pricing" data-scroll data-copy-id="closing.primary">Start free trial</a>
+        <a class="mono-button" href="#process" data-scroll data-copy-id="closing.secondary">Schedule a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mono-footer" id="footer" data-section="footer" tabindex="-1">
+  <div class="mono-band mono-footer-table">
+    <div class="mono-rail">
+      <p class="mono-footer-brand" data-copy-id="footer.brand">Acme Inc.</p>
+      <p class="mono-footer-description" data-copy-id="footer.description">Empowering teams to work smarter.</p>
+      <ul class="mono-social" data-copy-list="footer.social">
+        <li>Twitter</li>
+        <li>LinkedIn</li>
+        <li>GitHub</li>
+      </ul>
+    </div>
+    <div class="mono-main">
+      <div class="mono-footer-groups">
+        <div>
+          <h3 data-copy-id="footer.product.title">Product</h3>
+          <ul data-copy-list="footer.product.items">
+            <li>Features</li>
+            <li>Pricing</li>
+            <li>Security</li>
+            <li>Integrations</li>
+            <li>Changelog</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-copy-id="footer.company.title">Company</h3>
+          <ul data-copy-list="footer.company.items">
+            <li>About</li>
+            <li>Blog</li>
+            <li>Careers</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-copy-id="footer.resources.title">Resources</h3>
+          <ul data-copy-list="footer.resources.items">
+            <li>Documentation</li>
+            <li>Help Center</li>
+            <li>API Reference</li>
+            <li>Community</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-copy-id="footer.legal.title">Legal</h3>
+          <ul data-copy-list="footer.legal.items">
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+            <li>Cookie Policy</li>
+            <li>GDPR</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mono-footer-bottom">
+    <p data-copy-id="footer.copyright">© 2025 Acme Inc. All rights reserved.</p>
+    <p data-copy-id="footer.note">Acme is a fictional company shown in this design demo.</p>
+  </div>
+</footer>
+
+</div>
+</div><!--/$--></div></div></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-react-aria-top-layer="true"></section><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-vAW-5BEo.js","/assets/jsx-runtime-EIAPxkjE.js","/assets/compiler-runtime-BtRRNBst.js","/assets/react-dom-DNE3igIR.js","/assets/createServerFn-H19eHAdU.js","/assets/link-BMTPg6su.js","/assets/lazyRouteComponent-DYU2DSVW.js","/assets/useMatch-FaPpL8rP.js","/assets/useSelector-D7DY4J2N.js","/assets/with-selector-WjkaT7FU.js","/assets/useNavigate-BHJbaoch.js","/assets/auth-state-CvSUSDLV.js","/assets/ConvexAuthState-DgyYsjiM.js","/assets/site-DpDYpqJG.js","/assets/product-CVINRcVj.js","/assets/-meta-CRtrCs80.js","/assets/preload-helper-BLdHbfdN.js","/assets/cn-FREdMtAG.js","/assets/auth-paths-Bbu2fW7r.js","/assets/auth-search-BixQx6bu.js","/assets/fonts-Bg4yNgRx.js","/assets/faces-YMxFeL-C.js","/assets/contract-CQ8DJViy.js","/assets/faq-BD9eRC4F.js","/assets/document-d9AVZm_s.js","/assets/-content-B1Sh9H5n.js","/assets/pack-hydration-D0RfqBbA.js","/assets/catalogue-D6ZASp4N.js","/assets/prompts.generated-wZ79dLcN.js","/assets/fill-Dma0hG_c.js","/assets/marketing-BdQkqPRr.js","/assets/item-D1Ym-Iqr.js","/assets/catalogue-counts-BHoRZ6OQ.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-vAW-5BEo.js"}}],css:$R[8]=["/assets/index-DDDwzuy8.css"]},"/monochrome":$R[9]={preloads:$R[10]=["/assets/monochrome-CJqSGPAd.js","/assets/native-screen-DzK9GtQX.js","/assets/hooks-DydqBhZ1.js"],css:$R[11]=["/assets/monochrome-BO-dGB-d.css"]}}},matches:$R[12]=[$R[13]={i:"__root__#",u:1794118555400,s:"success",ssr:!0},$R[14]={i:"#monochrome#monochrome",u:1794118555400,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-vAW-5BEo.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>

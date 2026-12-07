@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-OLMGDDLR.js";import{b as c}from"./chunk-NIEOTFV2.js";import{a as s}from"./chunk-PQDB42EG.js";import{c as f}from"./chunk-UUF7SXWS.js";var n=f(s(),1);function m(e,a){let t=n.useRef(e),o=r(a);c(()=>{t.current!==e&&o(t.current),t.current=e},[e,o])}export{m as a};

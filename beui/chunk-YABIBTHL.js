@@ -1,0 +1,1 @@
+import{e as i}from"./chunk-UMFAEJTP.js";var o=i({name:"Notify",duration:.55,room:.3,build:e=>{e.click({freq:5e3,q:1.5,decay:.003,gain:.16}),e.strike({freq:1568,material:"bell",bend:1.004,decay:.48,gain:.42}),e.tone({freq:1573,decay:.45,gain:.2})}});export{o as a};
