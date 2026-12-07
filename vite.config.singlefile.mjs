@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(() => {
   return {
-    base: 'https://gbs-2805.github.io/ink-studio/',
+    base: 'https://gbs-2805.github.io/ink-studio-lab/',
     build: {
       target: 'esnext',
       assetsInlineLimit: 100000000,
