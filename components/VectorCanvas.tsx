@@ -1315,8 +1315,8 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
             >
                             {(() => {
                 const w = selectionBox.width, h = selectionBox.height;
-                const arm = Math.min(24, Math.max(10, Math.min(w, h) * 0.22)) / viewport.zoom;
-                const off = 6 / viewport.zoom;
+                const arm = Math.min(24, Math.max(6, Math.min(w, h) * 0.22)) / viewport.zoom;
+                const off = Math.min(6, Math.max(2, Math.min(w, h) * 0.1)) / viewport.zoom;
                 const b = (x: number, y: number, sx: number, sy: number) =>
                   `M ${x + sx * arm} ${y} L ${x} ${y} L ${x} ${y + sy * arm}`;
                 const dPath = `${b(-off, -off, 1, 1)} ${b(w + off, -off, -1, 1)} ${b(w + off, h + off, -1, -1)} ${b(-off, h + off, 1, -1)}`;

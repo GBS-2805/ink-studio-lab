@@ -7,7 +7,7 @@
  * interactive HTML layer aligned with the camera transform; press pops, knobs and
  * sounds are the block's own. Drag on a block moves the node; press interacts.
  */
-import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getKitComponent } from '../services/benchoRegistry';
 import { BENCHO_SETTINGS } from '../services/benchoSettings';
 import { BlockIconCtx } from '../services/blockIcons';
@@ -182,36 +182,52 @@ const BenchoMount: React.FC<{
     return () => ts.forEach((t) => window.clearTimeout(t));
   }, [nat, editsKey, iconPaths, dir, blockText]);
 
-  /* measure the block's natural size and fit the scene node to it once */
-  useLayoutEffect(() => {
+  /* fit the scene node to the block's REAL size. Bencho blocks self-size
+     (a fixed CSS frame or a JS-set root), so the scope's fit-content resolves
+     to the true block size once the lazy component mounts; the mount resolves
+     through Suspense without re-rendering this component, so watch the scope
+     with a ResizeObserver and write the size back the moment it appears. */
+  useEffect(() => {
     const el = contentRef.current;
-    if (!el || appliedRef.current || nat) return;
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    if (w > 8 && h > 8) {
-      appliedRef.current = true;
-      setNat({ w, h });
-      if (Math.abs(w - node.width) > 1 || Math.abs(h - node.height) > 1) {
-        /* grow/shrink around the center, then keep the fitted block on the
-           artboard so a fresh kit drop never pops half off-canvas */
-        onCommitNodes(
-          nodesRef.current.map((n) => {
-            if (n.id !== node.id) return n;
-            let nx = Math.round(n.x + (n.width - w) / 2);
-            let ny = Math.round(n.y + (n.height - h) / 2);
-            const ax = artboard.x;
-            const ay = artboard.y;
-            const ax2 = artboard.x + artboard.width;
-            const ay2 = artboard.y + artboard.height;
-            nx = Math.min(Math.max(nx, ax), Math.max(ax, ax2 - w));
-            ny = Math.min(Math.max(ny, ay), Math.max(ay, ay2 - h));
-            return { ...n, x: nx, y: ny, width: w, height: h };
-          }),
-          'Fit bencho block'
-        );
+    if (!el) return;
+    let ro: ResizeObserver | null = null;
+    const fit = () => {
+      if (appliedRef.current) return;
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      if (w > 8 && h > 8) {
+        appliedRef.current = true;
+        if (ro) ro.disconnect();
+        setNat({ w, h });
+        if (Math.abs(w - node.width) > 1 || Math.abs(h - node.height) > 1) {
+          /* grow/shrink around the center, then keep the fitted block on the
+             artboard so a fresh kit drop never pops half off-canvas */
+          onCommitNodes(
+            nodesRef.current.map((n) => {
+              if (n.id !== node.id) return n;
+              let nx = Math.round(n.x + (n.width - w) / 2);
+              let ny = Math.round(n.y + (n.height - h) / 2);
+              const ax = artboard.x;
+              const ay = artboard.y;
+              const ax2 = artboard.x + artboard.width;
+              const ay2 = artboard.y + artboard.height;
+              nx = Math.min(Math.max(nx, ax), Math.max(ax, ax2 - w));
+              ny = Math.min(Math.max(ny, ay), Math.max(ay, ay2 - h));
+              return { ...n, x: nx, y: ny, width: w, height: h };
+            }),
+            'Fit bencho block'
+          );
+        }
       }
-    }
-  });
+    };
+    fit();
+    ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => {
+      if (ro) ro.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [node.id, dir, blockText]);
 
   const handleMove = useCallback((e: PointerEvent) => {
     const d = dragRef.current;
