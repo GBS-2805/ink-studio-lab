@@ -14,8 +14,8 @@ import React from 'react';
 import { collectBlockAtoms, applyDirectEdits, editsToCssRules, type BlockAtom } from '../services/blockAtoms';
 import type { Artboard, AtomInfo, SceneNode } from '../types';
 
-const NAT_W = 520;
-const NAT_H = 325;
+export const NAT_W = 520;
+export const NAT_H = 325;
 const GRAB = 18; // outer grab band width in node px, used for drag when selected
 
 // Scan a mounted item page for its selectable atoms and capture enough style
@@ -120,14 +120,14 @@ interface LKLayerProps {
 
 // Strips the fake browser window (title bar + rim) inside the item pages so
 // only the component itself shows.
-const STRIP_CSS = [
+export const STRIP_CSS = [
   '[data-hook="pane.window"] .rim > div:first-child{display:none!important}',
   '[data-hook="pane.window"] .rim{aspect-ratio:auto!important;border-radius:0!important;border-width:0!important;box-shadow:none!important}',
 ].join('');
 
 // Clears the item's own dark demo backdrop so the component sits straight on
 // the artboard paper (all kits).
-const BG_STRIP_CSS = [
+export const BG_STRIP_CSS = [
   'html{color-scheme:light!important}',
   'html,body{background:transparent!important}',
   '[data-hook="pane.window"]{background:transparent!important}',

@@ -128,6 +128,7 @@ export interface SceneNode {
   fontFamily?: string;
   textColor?: string;
   imageUrl?: string;
+  imageAdjust?: { b: number; c: number; s: number };
   cardEyebrow?: string;
   cardTitle?: string;
   cardSubtitle?: string;

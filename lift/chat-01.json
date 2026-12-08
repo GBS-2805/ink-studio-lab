@@ -1,0 +1,1633 @@
+{
+ "tag": "div",
+ "rect": {
+  "x": 0,
+  "y": 0,
+  "w": 600,
+  "h": 1200
+ },
+ "bg": null,
+ "bgGrad": null,
+ "bgUrl": null,
+ "color": "#0a0a0a",
+ "fs": "16px",
+ "fw": "400",
+ "ff": "-apple-system",
+ "radius": null,
+ "border": null,
+ "img": null,
+ "svgHtml": null,
+ "text": null,
+ "kids": [
+  {
+   "tag": "div",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 600,
+    "h": 1200
+   },
+   "bg": "#ffffff",
+   "bgGrad": null,
+   "bgUrl": null,
+   "color": "#0a0a0a",
+   "fs": "16px",
+   "fw": "400",
+   "ff": "-apple-system",
+   "radius": null,
+   "border": null,
+   "img": null,
+   "svgHtml": null,
+   "text": null,
+   "kids": [
+    {
+     "tag": "div",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 600,
+      "h": 1094
+     },
+     "bg": null,
+     "bgGrad": null,
+     "bgUrl": null,
+     "color": "#0a0a0a",
+     "fs": "16px",
+     "fw": "400",
+     "ff": "-apple-system",
+     "radius": null,
+     "border": null,
+     "img": null,
+     "svgHtml": null,
+     "text": null,
+     "kids": [
+      {
+       "tag": "div",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 600,
+        "h": 1094
+       },
+       "bg": null,
+       "bgGrad": null,
+       "bgUrl": null,
+       "color": "#0a0a0a",
+       "fs": "16px",
+       "fw": "400",
+       "ff": "-apple-system",
+       "radius": null,
+       "border": null,
+       "img": null,
+       "svgHtml": null,
+       "text": null,
+       "kids": [
+        {
+         "tag": "div",
+         "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 590,
+          "h": 1094
+         },
+         "bg": null,
+         "bgGrad": null,
+         "bgUrl": null,
+         "color": "#0a0a0a",
+         "fs": "16px",
+         "fw": "400",
+         "ff": "-apple-system",
+         "radius": null,
+         "border": null,
+         "img": null,
+         "svgHtml": null,
+         "text": null,
+         "kids": [
+          {
+           "tag": "div",
+           "rect": {
+            "x": 6,
+            "y": 48,
+            "w": 578,
+            "h": 34
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#0a0a0a",
+           "fs": "16px",
+           "fw": "400",
+           "ff": "-apple-system",
+           "radius": null,
+           "border": null,
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "div",
+             "rect": {
+              "x": 16,
+              "y": 52,
+              "w": 558,
+              "h": 26
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#0a0a0a",
+             "fs": "14px",
+             "fw": "400",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": null,
+             "text": null,
+             "kids": [
+              {
+               "tag": "div",
+               "rect": {
+                "x": 16,
+                "y": 52,
+                "w": 558,
+                "h": 26
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#0a0a0a",
+               "fs": "14px",
+               "fw": "400",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": [
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 217,
+                  "y": 48,
+                  "w": 367,
+                  "h": 34
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#0a0a0a",
+                 "fs": "14px",
+                 "fw": "500",
+                 "ff": "-apple-system",
+                 "radius": "14px",
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "div",
+                   "rect": {
+                    "x": 227,
+                    "y": 52,
+                    "w": 347,
+                    "h": 26
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#0a0a0a",
+                   "fs": "15px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": null,
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": "Is it true that a day on Venus is longer than its year?",
+                   "kids": []
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "rect": {
+            "x": 6,
+            "y": 96,
+            "w": 578,
+            "h": 144
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#0a0a0a",
+           "fs": "16px",
+           "fw": "400",
+           "ff": "-apple-system",
+           "radius": null,
+           "border": null,
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "div",
+             "rect": {
+              "x": 16,
+              "y": 96,
+              "w": 558,
+              "h": 144
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#0a0a0a",
+             "fs": "14px",
+             "fw": "400",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": null,
+             "text": null,
+             "kids": [
+              {
+               "tag": "div",
+               "rect": {
+                "x": 16,
+                "y": 96,
+                "w": 558,
+                "h": 144
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#0a0a0a",
+               "fs": "14px",
+               "fw": "400",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": [
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 16,
+                  "y": 96,
+                  "w": 558,
+                  "h": 50
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#0a0a0a",
+                 "fs": "14px",
+                 "fw": "400",
+                 "ff": "-apple-system",
+                 "radius": null,
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "div",
+                   "rect": {
+                    "x": 16,
+                    "y": 96,
+                    "w": 558,
+                    "h": 50
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#0a0a0a",
+                   "fs": "15px",
+                   "fw": "400",
+                   "ff": "-apple-system",
+                   "radius": null,
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": "Yes. Venus takes 243 Earth days to rotate once, but only 225 days to orbit the Sun, so its day is longer than its year.",
+                   "kids": []
+                  }
+                 ]
+                },
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 16,
+                  "y": 154,
+                  "w": 558,
+                  "h": 50
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#0a0a0a",
+                 "fs": "14px",
+                 "fw": "400",
+                 "ff": "-apple-system",
+                 "radius": null,
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "div",
+                   "rect": {
+                    "x": 16,
+                    "y": 154,
+                    "w": 558,
+                    "h": 50
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#0a0a0a",
+                   "fs": "15px",
+                   "fw": "400",
+                   "ff": "-apple-system",
+                   "radius": null,
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": "It also spins in the opposite direction to most planets, which means the Sun rises in the west there.",
+                   "kids": []
+                  }
+                 ]
+                },
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 16,
+                  "y": 212,
+                  "w": 558,
+                  "h": 28
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#737373",
+                 "fs": "12px",
+                 "fw": "500",
+                 "ff": "-apple-system",
+                 "radius": null,
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 16,
+                    "y": 212,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 22,
+                      "y": 218,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-copy\"><path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\"></path><path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 27,
+                        "y": 223,
+                        "w": 9,
+                        "h": 9
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      },
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 24,
+                        "y": 220,
+                        "w": 9,
+                        "h": 9
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 46,
+                    "y": 212,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 52,
+                      "y": 218,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-thumb-up\"><path d=\"M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 54,
+                        "y": 221,
+                        "w": 11,
+                        "h": 11
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 76,
+                    "y": 212,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 82,
+                      "y": 218,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-thumb-down\"><path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 84,
+                        "y": 221,
+                        "w": 11,
+                        "h": 11
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 106,
+                    "y": 212,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 112,
+                      "y": 218,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-refresh\"><path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\"></path><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 115,
+                        "y": 221,
+                        "w": 11,
+                        "h": 5
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      },
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 115,
+                        "y": 227,
+                        "w": 11,
+                        "h": 5
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "rect": {
+            "x": 6,
+            "y": 254,
+            "w": 578,
+            "h": 52
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#0a0a0a",
+           "fs": "16px",
+           "fw": "400",
+           "ff": "-apple-system",
+           "radius": null,
+           "border": null,
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "div",
+             "rect": {
+              "x": 16,
+              "y": 276,
+              "w": 558,
+              "h": 26
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#0a0a0a",
+             "fs": "14px",
+             "fw": "400",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": null,
+             "text": null,
+             "kids": [
+              {
+               "tag": "div",
+               "rect": {
+                "x": 16,
+                "y": 276,
+                "w": 558,
+                "h": 26
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#0a0a0a",
+               "fs": "14px",
+               "fw": "400",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": [
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 326,
+                  "y": 272,
+                  "w": 258,
+                  "h": 34
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#0a0a0a",
+                 "fs": "14px",
+                 "fw": "500",
+                 "ff": "-apple-system",
+                 "radius": "14px",
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "div",
+                   "rect": {
+                    "x": 336,
+                    "y": 276,
+                    "w": 238,
+                    "h": 26
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#0a0a0a",
+                   "fs": "15px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": null,
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": "How hot does it get on the surface?",
+                   "kids": []
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "rect": {
+            "x": 6,
+            "y": 320,
+            "w": 578,
+            "h": 110
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#0a0a0a",
+           "fs": "16px",
+           "fw": "400",
+           "ff": "-apple-system",
+           "radius": null,
+           "border": null,
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "div",
+             "rect": {
+              "x": 16,
+              "y": 320,
+              "w": 558,
+              "h": 110
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#0a0a0a",
+             "fs": "14px",
+             "fw": "400",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": null,
+             "text": null,
+             "kids": [
+              {
+               "tag": "div",
+               "rect": {
+                "x": 16,
+                "y": 320,
+                "w": 558,
+                "h": 110
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#0a0a0a",
+               "fs": "14px",
+               "fw": "400",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": [
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 16,
+                  "y": 320,
+                  "w": 558,
+                  "h": 74
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#0a0a0a",
+                 "fs": "14px",
+                 "fw": "400",
+                 "ff": "-apple-system",
+                 "radius": null,
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "div",
+                   "rect": {
+                    "x": 16,
+                    "y": 320,
+                    "w": 558,
+                    "h": 74
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#0a0a0a",
+                   "fs": "15px",
+                   "fw": "400",
+                   "ff": "-apple-system",
+                   "radius": null,
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": "The surface sits around 465°C, hot enough to melt lead. The atmosphere traps so much heat that Venus stays hotter than Mercury, even though Mercury is much closer to the Sun.",
+                   "kids": []
+                  }
+                 ]
+                },
+                {
+                 "tag": "div",
+                 "rect": {
+                  "x": 16,
+                  "y": 402,
+                  "w": 558,
+                  "h": 28
+                 },
+                 "bg": null,
+                 "bgGrad": null,
+                 "bgUrl": null,
+                 "color": "#737373",
+                 "fs": "12px",
+                 "fw": "500",
+                 "ff": "-apple-system",
+                 "radius": null,
+                 "border": null,
+                 "img": null,
+                 "svgHtml": null,
+                 "text": null,
+                 "kids": [
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 16,
+                    "y": 402,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 22,
+                      "y": 408,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-copy\"><path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\"></path><path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 27,
+                        "y": 413,
+                        "w": 9,
+                        "h": 9
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      },
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 24,
+                        "y": 410,
+                        "w": 9,
+                        "h": 9
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 46,
+                    "y": 402,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 52,
+                      "y": 408,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-thumb-up\"><path d=\"M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 54,
+                        "y": 411,
+                        "w": 11,
+                        "h": 11
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 76,
+                    "y": 402,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 82,
+                      "y": 408,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-thumb-down\"><path d=\"M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 84,
+                        "y": 411,
+                        "w": 11,
+                        "h": 11
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "button",
+                   "rect": {
+                    "x": 106,
+                    "y": 402,
+                    "w": 28,
+                    "h": 28
+                   },
+                   "bg": null,
+                   "bgGrad": null,
+                   "bgUrl": null,
+                   "color": "#737373",
+                   "fs": "14px",
+                   "fw": "500",
+                   "ff": "-apple-system",
+                   "radius": "8px",
+                   "border": "1px rgba(0, 0, 0, 0)",
+                   "img": null,
+                   "svgHtml": null,
+                   "text": null,
+                   "kids": [
+                    {
+                     "tag": "svg",
+                     "rect": {
+                      "x": 112,
+                      "y": 408,
+                      "w": 16,
+                      "h": 16
+                     },
+                     "bg": null,
+                     "bgGrad": null,
+                     "bgUrl": null,
+                     "color": "#737373",
+                     "fs": "14px",
+                     "fw": "500",
+                     "ff": "-apple-system",
+                     "radius": null,
+                     "border": null,
+                     "img": null,
+                     "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-refresh\"><path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\"></path><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\"></path></svg>",
+                     "text": null,
+                     "kids": [
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 115,
+                        "y": 411,
+                        "w": 11,
+                        "h": 5
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      },
+                      {
+                       "tag": "path",
+                       "rect": {
+                        "x": 115,
+                        "y": 417,
+                        "w": 11,
+                        "h": 5
+                       },
+                       "bg": null,
+                       "bgGrad": null,
+                       "bgUrl": null,
+                       "color": "#737373",
+                       "fs": "14px",
+                       "fw": "500",
+                       "ff": "-apple-system",
+                       "radius": null,
+                       "border": null,
+                       "img": null,
+                       "svgHtml": null,
+                       "text": null,
+                       "kids": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "button",
+       "rect": {
+        "x": 287,
+        "y": 1079,
+        "w": 27,
+        "h": 27
+       },
+       "bg": "#ffffff",
+       "bgGrad": null,
+       "bgUrl": null,
+       "color": "#0a0a0a",
+       "fs": "14px",
+       "fw": "500",
+       "ff": "-apple-system",
+       "radius": "8px",
+       "border": "1px oklch(0.922 0 0)",
+       "img": null,
+       "svgHtml": null,
+       "text": null,
+       "kids": [
+        {
+         "tag": "svg",
+         "rect": {
+          "x": 292,
+          "y": 1084,
+          "w": 15,
+          "h": 15
+         },
+         "bg": null,
+         "bgGrad": null,
+         "bgUrl": null,
+         "color": "#0a0a0a",
+         "fs": "14px",
+         "fw": "500",
+         "ff": "-apple-system",
+         "radius": null,
+         "border": null,
+         "img": null,
+         "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-down\" aria-hidden=\"true\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg>",
+         "text": null,
+         "kids": [
+          {
+           "tag": "path",
+           "rect": {
+            "x": 296,
+            "y": 1092,
+            "w": 9,
+            "h": 4
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#0a0a0a",
+           "fs": "14px",
+           "fw": "500",
+           "ff": "-apple-system",
+           "radius": null,
+           "border": null,
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "form",
+     "rect": {
+      "x": 0,
+      "y": 1094,
+      "w": 600,
+      "h": 106
+     },
+     "bg": null,
+     "bgGrad": null,
+     "bgUrl": null,
+     "color": "#0a0a0a",
+     "fs": "16px",
+     "fw": "400",
+     "ff": "-apple-system",
+     "radius": null,
+     "border": null,
+     "img": null,
+     "svgHtml": null,
+     "text": null,
+     "kids": [
+      {
+       "tag": "div",
+       "rect": {
+        "x": 16,
+        "y": 1106,
+        "w": 568,
+        "h": 52
+       },
+       "bg": "#f5f5f5",
+       "bgGrad": null,
+       "bgUrl": null,
+       "color": "#0a0a0a",
+       "fs": "16px",
+       "fw": "400",
+       "ff": "-apple-system",
+       "radius": "3.35544e+07px",
+       "border": null,
+       "img": null,
+       "svgHtml": null,
+       "text": null,
+       "kids": [
+        {
+         "tag": "div",
+         "rect": {
+          "x": 21,
+          "y": 1110,
+          "w": 40,
+          "h": 44
+         },
+         "bg": null,
+         "bgGrad": null,
+         "bgUrl": null,
+         "color": "#737373",
+         "fs": "14px",
+         "fw": "500",
+         "ff": "-apple-system",
+         "radius": null,
+         "border": null,
+         "img": null,
+         "svgHtml": null,
+         "text": null,
+         "kids": [
+          {
+           "tag": "button",
+           "rect": {
+            "x": 29,
+            "y": 1116,
+            "w": 32,
+            "h": 32
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#737373",
+           "fs": "14px",
+           "fw": "500",
+           "ff": "-apple-system",
+           "radius": "3.35544e+07px",
+           "border": "1px rgba(0, 0, 0, 0)",
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "svg",
+             "rect": {
+              "x": 37,
+              "y": 1124,
+              "w": 16,
+              "h": 16
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#737373",
+             "fs": "14px",
+             "fw": "500",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-plus\"><path d=\"M12 5l0 14\"></path><path d=\"M5 12l14 0\"></path></svg>",
+             "text": null,
+             "kids": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "input",
+         "rect": {
+          "x": 61,
+          "y": 1116,
+          "w": 478,
+          "h": 32
+         },
+         "bg": null,
+         "bgGrad": null,
+         "bgUrl": null,
+         "color": "#0a0a0a",
+         "fs": "15px",
+         "fw": "400",
+         "ff": "-apple-system",
+         "radius": null,
+         "border": null,
+         "img": null,
+         "svgHtml": null,
+         "text": "Ask anything",
+         "kids": []
+        },
+        {
+         "tag": "div",
+         "rect": {
+          "x": 539,
+          "y": 1110,
+          "w": 40,
+          "h": 44
+         },
+         "bg": null,
+         "bgGrad": null,
+         "bgUrl": null,
+         "color": "#737373",
+         "fs": "14px",
+         "fw": "500",
+         "ff": "-apple-system",
+         "radius": null,
+         "border": null,
+         "img": null,
+         "svgHtml": null,
+         "text": null,
+         "kids": [
+          {
+           "tag": "button",
+           "rect": {
+            "x": 539,
+            "y": 1116,
+            "w": 32,
+            "h": 32
+           },
+           "bg": null,
+           "bgGrad": null,
+           "bgUrl": null,
+           "color": "#737373",
+           "fs": "14px",
+           "fw": "500",
+           "ff": "-apple-system",
+           "radius": "3.35544e+07px",
+           "border": "1px rgba(0, 0, 0, 0)",
+           "img": null,
+           "svgHtml": null,
+           "text": null,
+           "kids": [
+            {
+             "tag": "svg",
+             "rect": {
+              "x": 547,
+              "y": 1124,
+              "w": 16,
+              "h": 16
+             },
+             "bg": null,
+             "bgGrad": null,
+             "bgUrl": null,
+             "color": "#737373",
+             "fs": "14px",
+             "fw": "500",
+             "ff": "-apple-system",
+             "radius": null,
+             "border": null,
+             "img": null,
+             "svgHtml": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"tabler-icon tabler-icon-microphone\"><path d=\"M9 5a3 3 0 0 1 3 -3a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3a3 3 0 0 1 -3 -3l0 -5\"></path><path d=\"M5 10a7 7 0 0 0 14 0\"></path><path d=\"M8 21l8 0\"></path><path d=\"M12 17l0 4\"></path></svg>",
+             "text": null,
+             "kids": [
+              {
+               "tag": "path",
+               "rect": {
+                "x": 553,
+                "y": 1125,
+                "w": 4,
+                "h": 7
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#737373",
+               "fs": "14px",
+               "fw": "500",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": []
+              },
+              {
+               "tag": "path",
+               "rect": {
+                "x": 550,
+                "y": 1131,
+                "w": 9,
+                "h": 5
+               },
+               "bg": null,
+               "bgGrad": null,
+               "bgUrl": null,
+               "color": "#737373",
+               "fs": "14px",
+               "fw": "500",
+               "ff": "-apple-system",
+               "radius": null,
+               "border": null,
+               "img": null,
+               "svgHtml": null,
+               "text": null,
+               "kids": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "p",
+       "rect": {
+        "x": 181,
+        "y": 1168,
+        "w": 237,
+        "h": 16
+       },
+       "bg": null,
+       "bgGrad": null,
+       "bgUrl": null,
+       "color": "#737373",
+       "fs": "12px",
+       "fw": "400",
+       "ff": "-apple-system",
+       "radius": null,
+       "border": null,
+       "img": null,
+       "svgHtml": null,
+       "text": "AI can make mistakes. Check important info.",
+       "kids": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

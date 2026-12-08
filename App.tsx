@@ -1792,8 +1792,8 @@ export const App: React.FC = () => {
             <PngEditor
               node={pn}
               onClose={() => setPngEditId(null)}
-              onCommit={(dataUrl) => {
-                handleUpdateNode(pn.id, { imageUrl: dataUrl }, true);
+              onCommit={(dataUrl, adjust) => {
+                handleUpdateNode(pn.id, { imageUrl: dataUrl, imageAdjust: adjust }, true);
                 announce('Edited pixels back on the board');
                 setPngEditId(null);
               }}

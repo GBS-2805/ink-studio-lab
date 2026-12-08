@@ -167,6 +167,13 @@ interface ActivePointer {
   y: number;
 }
 
+/* stored per-image adjust state renders live as an SVG filter attribute */
+function imageAdjustFilter(a?: { b: number; c: number; s: number }): string | undefined {
+  if (!a) return undefined;
+  if (a.b === 100 && a.c === 100 && a.s === 100) return undefined;
+  return `brightness(${a.b}%) contrast(${a.c}%) saturate(${a.s}%)`;
+}
+
 export const VectorCanvas: React.FC<VectorCanvasProps> = ({
   nodes,
   selectedIds,
@@ -1876,6 +1883,7 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
                         height={node.height}
                         preserveAspectRatio="xMidYMid slice"
                         clipPath={`url(#clip-img-${node.id})`}
+                        filter={imageAdjustFilter(node.imageAdjust)}
                       />
                     ) : (
                       <rect

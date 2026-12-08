@@ -25,7 +25,7 @@ type Tool = 'recolor' | 'brush' | 'erase' | 'mask' | 'adjust';
 interface PngEditorProps {
   node: SceneNode;
   onClose: () => void;
-  onCommit: (dataUrl: string) => void;
+  onCommit: (dataUrl: string, adjust?: { b: number; c: number; s: number }) => void;
   onDrive: (dataUrl: string, name: string) => void;
   onAnnounce: (msg: string) => void;
 }
@@ -85,7 +85,7 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   const [strength, setStrength] = useState(1);
   const [brushSize, setBrushSize] = useState(28);
   const [brushColor, setBrushColor] = useState('#EB631B');
-  const [adj, setAdj] = useState({ b: 100, c: 100, s: 100 });
+  const [adj, setAdj] = useState(() => (node.imageAdjust ? { ...node.imageAdjust } : { b: 100, c: 100, s: 100 }));
   const [checker, setChecker] = useState(true);
   const [maskOn, setMaskOn] = useState(true);
   const [maskHasPaint, setMaskHasPaint] = useState(false);
@@ -175,10 +175,11 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   }, [hue, strength, maskActive]);
 
   /* ── composite: unfiltered base + the effect clipped to the mask on top ── */
-  const drawComposite = useCallback((tctx: CanvasRenderingContext2D, srcC: HTMLCanvasElement, dx: number, dy: number, dw: number, dh: number) => {
+  const drawComposite = useCallback((tctx: CanvasRenderingContext2D, srcC: HTMLCanvasElement, dx: number, dy: number, dw: number, dh: number, fOverride?: string) => {
+    const f = fOverride !== undefined ? fOverride : filterCss;
     const mask = maskRef.current, tmp = tmpRef.current;
     if (!maskActive || !mask || !tmp) {
-      tctx.filter = filterCss;
+      tctx.filter = f;
       tctx.drawImage(srcC, dx, dy, dw, dh);
       tctx.filter = 'none';
       return;
@@ -188,7 +189,7 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     const t2 = tmp.getContext('2d');
     if (!t2) return;
     t2.clearRect(0, 0, tmp.width, tmp.height);
-    t2.filter = filterCss;
+    t2.filter = f;
     t2.drawImage(srcC, 0, 0);
     t2.filter = 'none';
     t2.globalCompositeOperation = 'destination-in';
@@ -404,7 +405,7 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   };
 
   /* ── export ── */
-  const exportDataUrl = useCallback((): string | null => {
+  const exportDataUrl = useCallback((withFilter: boolean): string | null => {
     const work = workRef.current;
     if (!work) return null;
     try {
@@ -413,21 +414,24 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
       const octx = out.getContext('2d');
       if (!octx) return null;
       applyRecolor();
-      drawComposite(octx, recolRef.current || work, 0, 0, work.width, work.height);
+      drawComposite(octx, recolRef.current || work, 0, 0, work.width, work.height, withFilter ? filterCss : '');
       return out.toDataURL('image/png');
     } catch {
       return null;
     }
-  }, [applyRecolor, drawComposite]);
+  }, [applyRecolor, drawComposite, filterCss]);
 
   const commit = () => {
-    const url = exportDataUrl();
+    /* recolor + mask + strokes bake into the pixels; brightness/contrast/saturation
+       ride along as a live, re-editable adjustment layer on the node */
+    const url = exportDataUrl(false);
     if (!url) { onAnnounce('Export blocked: that image came from another site'); return; }
-    onCommit(url);
+    const neutral = adj.b === 100 && adj.c === 100 && adj.s === 100;
+    onCommit(url, neutral ? undefined : { ...adj });
   };
 
   const toDrive = () => {
-    const url = exportDataUrl();
+    const url = exportDataUrl(true);
     if (!url) { onAnnounce('Export blocked: that image came from another site'); return; }
     onDrive(url, `${name}-edited.png`);
   };
