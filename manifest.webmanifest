@@ -1,16 +1,16 @@
 {
-  "name": "Ink Studio — Vector & Motion Editor",
-  "short_name": "Ink Studio",
-  "description": "Mobile-first vector and motion editor with goo wheels and a spring-physics timeline.",
-  "start_url": "/ink-studio/",
-  "scope": "/ink-studio/",
+  "name": "Ink Studio Lab",
+  "short_name": "Ink Lab",
+  "description": "Experimental build of the Ink Studio vector and motion editor.",
+  "start_url": "/ink-studio-lab/",
+  "scope": "/ink-studio-lab/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0D0D0F",
   "theme_color": "#17151B",
   "icons": [
-    { "src": "/ink-studio/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/ink-studio/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/ink-studio/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/ink-studio-lab/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ink-studio-lab/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ink-studio-lab/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
