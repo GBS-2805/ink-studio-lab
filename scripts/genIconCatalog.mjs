@@ -343,11 +343,12 @@ function nodesToAnchors(id, nodes) {
 const existing = JSON.parse(fs.readFileSync('/tmp/old-catalog.json', 'utf8'));
 
 const NEW = {
-  'Arrows': ['arrow-left', 'arrow-up', 'arrow-down', 'arrow-up-left', 'arrow-down-left', 'arrow-down-right', 'move', 'corner-up-right', 'corner-up-left', 'redo-2', 'undo-2', 'rotate-cw', 'rotate-ccw', 'chevron-right', 'chevron-left', 'chevron-up', 'chevron-down', 'chevrons-right', 'chevrons-left', 'shuffle', 'repeat', 'trending-up', 'trending-down', 'mouse-pointer-2'],
+  'Arrows': ['arrow-left', 'arrow-up', 'arrow-down', 'arrow-up-left', 'arrow-down-left', 'arrow-down-right', 'move', 'corner-up-right', 'corner-up-left', 'redo-2', 'undo-2', 'rotate-cw', 'rotate-ccw', 'refresh-cw', 'chevron-right', 'chevron-left', 'chevron-up', 'chevron-down', 'chevrons-right', 'chevrons-left', 'shuffle', 'repeat', 'trending-up', 'trending-down', 'mouse-pointer-2'],
   'Communication': ['mail-open', 'phone-call', 'message-square', 'message-circle', 'at-sign', 'bell-ring', 'megaphone', 'rss', 'hash', 'inbox', 'reply', 'forward', 'voicemail'],
   'Files': ['file-text', 'files', 'folder-open', 'folder-plus', 'clipboard', 'clipboard-paste', 'save', 'archive', 'box', 'package', 'book', 'book-open', 'sticky-note', 'file-image', 'file-code'],
   'Tech': ['smartphone', 'monitor', 'laptop', 'tablet', 'keyboard', 'mouse', 'printer', 'hard-drive', 'memory-stick', 'bluetooth', 'battery-charging', 'plug-zap', 'server', 'tv', 'watch', 'gamepad-2', 'git-branch'],
   'Objects': ['shopping-bag', 'shopping-basket', 'credit-card', 'glasses', 'coffee', 'cup-soda', 'pizza', 'armchair', 'bed-double', 'brush', 'palette', 'lamp', 'alarm-clock', 'cake', 'gem'],
+  'Interface': ['thumbs-down', 'ellipsis-vertical', 'sliders-horizontal', 'home'],
   'Symbols': ['hexagon', 'octagon', 'triangle', 'square', 'circle', 'diamond', 'shield', 'shield-check', 'badge-check', 'crown', 'infinity', 'atom', 'asterisk', 'orbit'],
 };
 const ADD_TO = {

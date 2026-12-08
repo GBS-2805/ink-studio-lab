@@ -122,6 +122,8 @@ export interface SceneNode {
   closed?: boolean;
   text?: string;
   fontSize?: number;
+  letterSpacing?: string;
+  lineHeight?: number;
   fontWeight?: number;
   fontFamily?: string;
   textColor?: string;

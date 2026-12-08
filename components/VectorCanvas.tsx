@@ -50,17 +50,24 @@ export function layoutTextLines(
   text: string,
   fontCss: string,
   fontSize: number,
-  maxWidth: number
+  maxWidth: number,
+  weight?: number,
+  letterSpacing?: string
 ): { lines: string[]; width: number } {
   const max = Math.max(24, Math.round(maxWidth));
-  const key = `${text}\u0000${fontCss}\u0000${Math.round(fontSize)}\u0000${max}`;
+  const key = `${text}\u0000${fontCss}\u0000${fontSize.toFixed(2)}\u0000${max}\u0000${weight || 700}\u0000${letterSpacing || ''}`;
   const hit = textLayoutCache.get(key);
   if (hit) return hit;
   if (!textMeasureCtx && typeof document !== 'undefined') {
     textMeasureCtx = document.createElement('canvas').getContext('2d');
   }
   if (textMeasureCtx) {
-    try { textMeasureCtx.font = `700 ${Math.round(fontSize)}px ${fontCss}`; } catch { /* keep prior font */ }
+    try { textMeasureCtx.font = `${weight || 700} ${fontSize}px ${fontCss}`; } catch { /* keep prior font */ }
+    try {
+      /* canvas letterSpacing keeps measure in step with the SVG render; '0em' is
+         the no-tracking case (lifted blocks carry the source block's spacing) */
+      (textMeasureCtx as unknown as { letterSpacing?: string }).letterSpacing = letterSpacing || '0px';
+    } catch { /* older engines: measure without tracking */ }
   }
   const measure = (s: string) =>
     textMeasureCtx ? textMeasureCtx.measureText(s).width : s.length * fontSize * 0.62;
@@ -349,9 +356,9 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
     for (const n of nodes) {
       if (n.type !== 'text') continue;
       const fs = n.fontSize || 24;
-      const laid = layoutTextLines(n.text || 'Text', getFontCssStack(n.fontFamily, 'sans'), fs, Math.max(24, n.width));
+      const laid = layoutTextLines(n.text || 'Text', getFontCssStack(n.fontFamily, 'sans'), fs, Math.max(24, n.width), n.fontWeight, (n as { letterSpacing?: string }).letterSpacing);
       const natW = Math.ceil(laid.width);
-      const natH = Math.ceil(laid.lines.length * fs * 1.15 + fs * 0.2);
+      const natH = Math.ceil(laid.lines.length * fs * (n.lineHeight || 1.15) + fs * 0.2);
       if (natW > n.width + 1 || natH > n.height + 1) {
         fixes.push({ id: n.id, width: Math.max(n.width, natW), height: Math.max(n.height, natH) });
       }
@@ -1898,7 +1905,7 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
                 {node.type === 'text' && (() => {
                   const fs = node.fontSize || 24;
                   const fontCss = getFontCssStack(node.fontFamily, 'sans');
-                  const laid = layoutTextLines(node.text || 'Text', fontCss, fs, Math.max(24, node.width));
+                  const laid = layoutTextLines(node.text || 'Text', fontCss, fs, Math.max(24, node.width), node.fontWeight, node.letterSpacing);
                   return (
                     <text
                       x={0}
@@ -1916,11 +1923,11 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
                       strokeWidth={node.stroke !== 'transparent' && node.strokeWidth > 0 ? node.strokeWidth : undefined}
                       style={{
                         fontFamily: fontCss,
-                        letterSpacing: fs < 16 ? '0.08em' : '-0.025em',
+                        letterSpacing: node.letterSpacing || (fs < 16 ? '0.08em' : '-0.025em'),
                       }}
                     >
                       {laid.lines.map((ln, i) => (
-                        <tspan key={i} x={0} dy={i === 0 ? 0 : fs * 1.15}>
+                        <tspan key={i} x={0} dy={i === 0 ? 0 : fs * (node.lineHeight || 1.15)}>
                           {ln === '' ? ' ' : ln}
                         </tspan>
                       ))}

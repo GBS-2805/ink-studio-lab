@@ -44,6 +44,7 @@ import {
 } from './services/kitsData';
 import type { AtomInfo } from './types';
 import { BENCHO_BLOCKS, buildBenchoNodes, buildBlockssoNodes, buildBeuiNodes } from './services/benchoKit';
+import { liftFromIframe, scaleNodes } from './services/blockLift';
 import { buildCardNodes, buildCatalogueNodes, materializeLkAtoms, type CatalogueItem, type CatalogueKitId } from './services/kitsCatalogue';
 import { KIT_CATALOG } from './services/kitsData';
 import { clamp, performBooleanOp, uid, anchorsToPathD } from './services/vectorMath';
@@ -676,6 +677,32 @@ export const App: React.FC = () => {
     },
     [artboard, tokens, nodes, commitNodes, dropZone]
   );
+
+  /* Bridge spike (Phase 2 item 1): lift a blocks.so block into true editable parts. */
+  useEffect(() => {
+    (window as unknown as { __inkLift?: (slug?: string, opts?: { select?: boolean }) => string }).__inkLift = (slug?: string, opts?: { select?: boolean }) => {
+      const isBs = (n: SceneNode) => Boolean((n as { bsId?: string }).bsId);
+      const target = slug
+        ? nodes.find((n) => isBs(n) && (n as { bsId?: string }).bsId === slug)
+        : selectedIds.map((id) => nodes.find((n) => n.id === id)).find(isBs);
+      if (!target) return 'no blocksso node selected';
+      const bsSlug = (target as { bsId?: string }).bsId as string;
+      const ifr = Array.from(document.querySelectorAll('iframe')).find(
+        (f) => (f as HTMLIFrameElement).src.includes(`blocksso/${bsSlug}.html`),
+      ) as HTMLIFrameElement | undefined;
+      if (!ifr || !ifr.contentDocument || !ifr.contentDocument.body) return 'block iframe not ready';
+      const res = liftFromIframe(ifr, bsSlug, target.width);
+      if (!res || !res.nodes.length) return 'lift produced no nodes';
+      const sc = res.sc;
+      const placed = scaleNodes(res.nodes, sc, target.x + res.offX * sc, target.y + res.offY * sc);
+      commitNodes([...nodes.filter((n) => n.id !== target.id), ...placed], `Lifted ${target.name} to editable parts`);
+      if (opts?.select !== false) setSelectedIds(placed.map((p) => p.id));
+      else setSelectedIds([]);
+      const dump = placed.map((p) => ({ t: p.type, n: (p.name || '').slice(0, 20), x: p.x, y: p.y, w: p.width, h: p.height, fs: p.fontSize, sx: p.scaleX, ic: (p as { iconId?: string }).iconId, tx: (p.type === 'text' ? (p.text || '').slice(0, 18) : undefined) }));
+      return `lifted ${placed.length} nodes, ${res.icons} icons, ${res.raw} raw, scale ${sc.toFixed(3)}|JSON|` + JSON.stringify(dump);
+    };
+    (window as unknown as { __inkDrop?: (blockId: string) => void }).__inkDrop = (blockId: string) => handleDropBencho(blockId);
+  }, [nodes, selectedIds, commitNodes, setSelectedIds, handleDropBencho]);
 
 
   const handleDropDs = useCallback(
