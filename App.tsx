@@ -48,7 +48,7 @@ import { NAT_W, NAT_H, STRIP_CSS, BG_STRIP_CSS } from './components/LKLayer';
 import { liftFromIframe, scaleNodes } from './services/blockLift';
 import { buildCardNodes, buildCatalogueNodes, materializeLkAtoms, type CatalogueItem, type CatalogueKitId } from './services/kitsCatalogue';
 import { KIT_CATALOG } from './services/kitsData';
-import { clamp, performBooleanOp, uid, anchorsToPathD } from './services/vectorMath';
+import { clamp, performBooleanOp, uid, anchorsToPathD, nodeToAnchors } from './services/vectorMath';
 import type { BlockAtom } from './services/blockAtoms';
 import { VectorCanvas } from './components/VectorCanvas';
 import { TesterOverlay } from './components/TesterOverlay';
@@ -59,6 +59,7 @@ import { WheelSettingsSheet } from './components/WheelSettingsSheet';
 import { exportPoster, exportPosterBlob, exportSvg } from './services/posterExport';
 import { TopBar } from './components/TopBar';
 import { StudioSheet } from './components/StudioSheet';
+import { LayersPanel } from './components/LayersPanel';
 import { SourcePanel } from './components/SourcePanel';
 import { DsPanel, type DsEntry } from './components/DsPanel';
 import { TimelinePocket } from './components/TimelinePocket';
@@ -138,6 +139,7 @@ export const App: React.FC = () => {
   const [activeTool, setActiveTool] = useState<ToolId>('select');
   const [activeAsset, setActiveAsset] = useState<'shapes' | 'kits' | 'images' | 'icons' | 'figma'>('shapes');
   const [activeSheet, setActiveSheet] = useState<SheetTab>(null);
+  const [layersPanelOpen, setLayersPanelOpen] = useState(false);
   const [pngEditId, setPngEditId] = useState<string | null>(null);
   const [sourceFor, setSourceFor] = useState<string | null>(null);
   const [wheelSettingsOpen, setWheelSettingsOpen] = useState(false);
@@ -1015,6 +1017,42 @@ export const App: React.FC = () => {
     announce('Ungrouped selection');
   }, [selectedIds, commitNodes, announce]);
 
+  const handleLayersAddLayer = useCallback(() => {
+    const w = 112;
+    const h = 112;
+    const raw: SceneNode = {
+      id: uid('rect'),
+      name: 'Rectangle',
+      type: 'rect',
+      x: Math.round(artboard.width / 2 - w / 2),
+      y: Math.round(artboard.height / 2 - h / 2),
+      width: w,
+      height: h,
+      rotation: 0,
+      scaleX: 1,
+      scaleY: 1,
+      fill: activeColor,
+      stroke: 'transparent',
+      strokeWidth: 0,
+      opacity: 1,
+      blendMode: 'normal',
+      visible: true,
+      locked: false,
+      cornerRadius: 8,
+      sides: 6,
+      pointsCount: 5,
+      innerRadius: 0.45,
+      closed: true,
+      effects: [],
+      keyframes: {},
+      staggerMs: 0,
+    };
+    const created: SceneNode = { ...raw, anchors: nodeToAnchors(raw).anchors };
+    commitNodes([...nodesRef.current, created], 'Added Rectangle to board');
+    setSelectedIds([created.id]);
+    announce('Added Rectangle to board');
+  }, [artboard, activeColor, commitNodes, announce]);
+
   const handleDropKit = useCallback(
     (kitId: string) => {
       const kit = KIT_CATALOG.find((k) => k.id === kitId);
@@ -1684,7 +1722,8 @@ export const App: React.FC = () => {
           });
         }}
         onOpenSheet={(tab) => {
-          if (tab) toggleStudioSheet(tab);
+          if (tab === 'layers') setLayersPanelOpen((v) => !v);
+          else if (tab) toggleStudioSheet(tab);
           else setActiveSheet(null);
         }}
         onZoomFit={handleZoomToFit}
@@ -1822,6 +1861,18 @@ export const App: React.FC = () => {
         )}
         <DsPanel open={dsOpen} onClose={() => setDsOpen(false)} onDrop={handleDropDs} />
       </main>
+
+      <LayersPanel
+        open={layersPanelOpen}
+        onToggle={() => setLayersPanelOpen((v) => !v)}
+        nodes={nodes}
+        selectedIds={selectedIds}
+        boardName={artboard.name}
+        onSelectIds={setSelectedIds}
+        onUpdateNode={handleUpdateNode}
+        onGroupSelection={handleGroupSel}
+        onAddLayer={handleLayersAddLayer}
+      />
 
       {(() => {
         const panelAb = artboardPanelId ? artboards.find((a) => a.id === artboardPanelId) ?? null : null;
