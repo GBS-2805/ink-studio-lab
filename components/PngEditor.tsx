@@ -12,7 +12,7 @@
  * so a stroke lands on exactly what the user sees.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Undo2, Redo2, X, Grid2x2, Droplet, Paintbrush, Eraser, SlidersHorizontal, Check } from 'lucide-react';
+import { Undo2, Redo2, X, Grid2x2, Droplet, Paintbrush, Eraser, SlidersHorizontal, Check, Lasso } from 'lucide-react';
 import type { SceneNode } from '../types';
 
 const MAX_DIM = 1024;
@@ -20,7 +20,7 @@ const UNDO_CAP = 8;
 
 const SWATCHES = ['#EB631B', '#F59E0B', '#2563EB', '#059669', '#A7A6E8', '#F3B8C9', '#F4EFE6', '#13151A'];
 
-type Tool = 'recolor' | 'brush' | 'erase' | 'adjust';
+type Tool = 'recolor' | 'brush' | 'erase' | 'mask' | 'adjust';
 
 interface PngEditorProps {
   node: SceneNode;
@@ -72,6 +72,9 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   const dispRef = useRef<HTMLCanvasElement | null>(null);
   const workRef = useRef<HTMLCanvasElement | null>(null);   // base bitmap (destructive edits)
   const recolRef = useRef<HTMLCanvasElement | null>(null);  // recolored cache
+  const maskRef = useRef<HTMLCanvasElement | null>(null);   // painted mask (white strokes)
+  const tintRef = useRef<HTMLCanvasElement | null>(null);   // magenta tint of the mask, for the overlay
+  const tmpRef = useRef<HTMLCanvasElement | null>(null);    // composite scratch
   const undoRef = useRef<ImageData[]>([]);
   const redoRef = useRef<ImageData[]>([]);
   const paintingRef = useRef(false);
@@ -84,6 +87,9 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   const [brushColor, setBrushColor] = useState('#EB631B');
   const [adj, setAdj] = useState({ b: 100, c: 100, s: 100 });
   const [checker, setChecker] = useState(true);
+  const [maskOn, setMaskOn] = useState(true);
+  const [maskHasPaint, setMaskHasPaint] = useState(false);
+  const [maskTick, setMaskTick] = useState(0);
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const [histTick, setHistTick] = useState(0); // re-render undo/redo availability
   const [loaded, setLoaded] = useState(false);
@@ -92,6 +98,7 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
 
   const filterCss = `brightness(${adj.b}%) contrast(${adj.c}%) saturate(${adj.s}%)`;
   const transformActive = hue !== 0 || strength !== 1 || adj.b !== 100 || adj.c !== 100 || adj.s !== 100;
+  const maskActive = maskOn && maskHasPaint;
 
   /* ── load the bitmap ── */
   useEffect(() => {
@@ -113,6 +120,16 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
       const rec = document.createElement('canvas');
       rec.width = w; rec.height = h;
       recolRef.current = rec;
+      const mk = document.createElement('canvas');
+      mk.width = w; mk.height = h;
+      maskRef.current = mk;
+      const tn = document.createElement('canvas');
+      tn.width = w; tn.height = h;
+      tintRef.current = tn;
+      const tp = document.createElement('canvas');
+      tp.width = w; tp.height = h;
+      tmpRef.current = tp;
+      setMaskHasPaint(false);
       try {
         undoRef.current = [wctx.getImageData(0, 0, w, h)];
       } catch { undoRef.current = []; }
@@ -138,11 +155,16 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     const dst = rctx.createImageData(work.width, work.height);
     const s = src.data, d = dst.data;
     const k = strength;
+    /* when a mask is active, hue only reaches the painted region */
+    const mctx = maskActive && maskRef.current
+      ? maskRef.current.getContext('2d', { willReadFrequently: true })
+      : null;
+    const md = mctx ? mctx.getImageData(0, 0, work.width, work.height).data : null;
     for (let i = 0; i < s.length; i += 4) {
       const a = s[i + 3];
       d[i + 3] = a;
       if (a === 0) { d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; continue; }
-      if (hue === 0 || k === 0) {
+      if (hue === 0 || k === 0 || (md && md[i + 3] <= 8)) {
         d[i] = s[i]; d[i + 1] = s[i + 1]; d[i + 2] = s[i + 2];
       } else {
         const [r, g, b] = shiftHue(s[i], s[i + 1], s[i + 2], hue, k);
@@ -150,7 +172,30 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
       }
     }
     rctx.putImageData(dst, 0, 0);
-  }, [hue, strength]);
+  }, [hue, strength, maskActive]);
+
+  /* ── composite: unfiltered base + the effect clipped to the mask on top ── */
+  const drawComposite = useCallback((tctx: CanvasRenderingContext2D, srcC: HTMLCanvasElement, dx: number, dy: number, dw: number, dh: number) => {
+    const mask = maskRef.current, tmp = tmpRef.current;
+    if (!maskActive || !mask || !tmp) {
+      tctx.filter = filterCss;
+      tctx.drawImage(srcC, dx, dy, dw, dh);
+      tctx.filter = 'none';
+      return;
+    }
+    tctx.filter = 'none';
+    tctx.drawImage(srcC, dx, dy, dw, dh);
+    const t2 = tmp.getContext('2d');
+    if (!t2) return;
+    t2.clearRect(0, 0, tmp.width, tmp.height);
+    t2.filter = filterCss;
+    t2.drawImage(srcC, 0, 0);
+    t2.filter = 'none';
+    t2.globalCompositeOperation = 'destination-in';
+    t2.drawImage(mask, 0, 0);
+    t2.globalCompositeOperation = 'source-over';
+    tctx.drawImage(tmp, dx, dy, dw, dh);
+  }, [filterCss, maskActive]);
 
   /* ── display render ── */
   const render = useCallback(() => {
@@ -168,17 +213,29 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     const x = (cw - w) / 2, y = (ch - h) / 2;
     dctx.imageSmoothingEnabled = true;
     dctx.imageSmoothingQuality = 'high';
-    dctx.filter = filterCss;
     /* while transforms are neutral the strokes just painted live on the base;
        draw that, so the user sees their stroke immediately */
     const work = workRef.current;
     const srcC = transformActive ? rec : (work || rec);
-    dctx.drawImage(srcC, x, y, w, h);
-    dctx.filter = 'none';
+    drawComposite(dctx, srcC, x, y, w, h);
+    /* magenta mask overlay while the mask tool is out */
+    if (tool === 'mask' && maskRef.current) {
+      const tint = tintRef.current;
+      const tctx2 = tint ? tint.getContext('2d') : null;
+      if (tint && tctx2) {
+        tctx2.clearRect(0, 0, tint.width, tint.height);
+        tctx2.fillStyle = 'rgba(243,120,180,0.55)';
+        tctx2.fillRect(0, 0, tint.width, tint.height);
+        tctx2.globalCompositeOperation = 'destination-in';
+        tctx2.drawImage(maskRef.current, 0, 0);
+        tctx2.globalCompositeOperation = 'source-over';
+        dctx.drawImage(tint, x, y, w, h);
+      }
+    }
     disp.dataset.scale = String(scale);
     disp.dataset.ox = String(x);
     disp.dataset.oy = String(y);
-  }, [filterCss, transformActive]);
+  }, [filterCss, transformActive, drawComposite, tool, maskTick]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -272,10 +329,27 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   };
 
   const strokeTo = useCallback((pt: { x: number; y: number }) => {
-    const work = workRef.current;
+    const work = tool === 'mask' ? maskRef.current : workRef.current;
     if (!work) return;
     const wctx = work.getContext('2d', { willReadFrequently: true });
     if (!wctx) return;
+    if (tool === 'mask') {
+      /* mask strokes: opaque white into the mask canvas */
+      wctx.save();
+      wctx.lineCap = 'round';
+      wctx.lineJoin = 'round';
+      wctx.lineWidth = brushSize;
+      wctx.strokeStyle = 'rgba(255,255,255,1)';
+      wctx.beginPath();
+      const last = lastPtRef.current;
+      if (last) { wctx.moveTo(last.x, last.y); wctx.lineTo(pt.x, pt.y); }
+      else wctx.arc(pt.x, pt.y, brushSize / 2, 0, Math.PI * 2);
+      wctx.stroke();
+      wctx.restore();
+      lastPtRef.current = pt;
+      setMaskHasPaint(true);
+      return;
+    }
     const last = lastPtRef.current;
     wctx.save();
     wctx.lineCap = 'round';
@@ -300,10 +374,12 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   }, [tool, brushSize, brushColor]);
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (tool !== 'brush' && tool !== 'erase') return;
+    if (tool !== 'brush' && tool !== 'erase' && tool !== 'mask') return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    bakeTransforms();
-    pushUndo();
+    if (tool !== 'mask') {
+      bakeTransforms();
+      pushUndo();
+    }
     paintingRef.current = true;
     lastPtRef.current = null;
     const pt = toNatural(e);
@@ -317,8 +393,14 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     render();
   };
   const endStroke = () => {
+    const wasMask = paintingRef.current && tool === 'mask';
     paintingRef.current = false;
     lastPtRef.current = null;
+    if (wasMask) {
+      /* the mask now gates the recolor; re-derive */
+      applyRecolor();
+      render();
+    }
   };
 
   /* ── export ── */
@@ -331,14 +413,12 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
       const octx = out.getContext('2d');
       if (!octx) return null;
       applyRecolor();
-      octx.filter = filterCss;
-      octx.drawImage(recolRef.current || work, 0, 0);
-      octx.filter = 'none';
+      drawComposite(octx, recolRef.current || work, 0, 0, work.width, work.height);
       return out.toDataURL('image/png');
     } catch {
       return null;
     }
-  }, [applyRecolor, filterCss]);
+  }, [applyRecolor, drawComposite]);
 
   const commit = () => {
     const url = exportDataUrl();
@@ -356,7 +436,7 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   const canRedo = redoRef.current.length > 0 && loaded;
   void histTick;
 
-  const label = (t: Tool) => t === 'recolor' ? 'Recolor' : t === 'brush' ? 'Brush' : t === 'erase' ? 'Erase' : 'Adjust';
+  const label = (t: Tool) => t === 'recolor' ? 'Recolor' : t === 'brush' ? 'Brush' : t === 'erase' ? 'Erase' : t === 'mask' ? 'Mask' : 'Adjust';
 
   return (
     <div className="fixed inset-0 z-[95] flex flex-col bg-[#141416] text-[#F4EFE6]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
@@ -409,9 +489,9 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
 
       {/* tool rail */}
       <div className="flex gap-2 px-3 pt-3">
-        {(['recolor', 'brush', 'erase', 'adjust'] as Tool[]).map((t) => {
+        {(['recolor', 'brush', 'erase', 'mask', 'adjust'] as Tool[]).map((t) => {
           const active = tool === t;
-          const Icon = t === 'recolor' ? Droplet : t === 'brush' ? Paintbrush : t === 'erase' ? Eraser : SlidersHorizontal;
+          const Icon = t === 'recolor' ? Droplet : t === 'brush' ? Paintbrush : t === 'erase' ? Eraser : t === 'mask' ? Lasso : SlidersHorizontal;
           return (
             <button key={t} type="button" onClick={() => { setTool(t); }}
               className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold ${active ? 'bg-[#EB631B] text-white' : 'bg-white/[0.06] text-[#F4EFE6]'}`}>
@@ -489,6 +569,37 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
                 ))}
               </div>
             )}
+          </div>
+        )}
+        {tool === 'mask' && (
+          <div className="rounded-2xl bg-white/[0.05] px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-semibold">Mask</span>
+              <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#9A9892]">{brushSize}px</span>
+            </div>
+            <p className="mt-0.5 text-[11px] leading-snug text-[#9A9892]">
+              Paint where recolor and adjust should bite. Everything outside the pink stays untouched.
+            </p>
+            <input type="range" min={2} max={120} value={brushSize}
+              onChange={(e) => setBrushSize(Number(e.target.value))}
+              className="mt-1 min-h-[34px] w-full accent-[#EB631B]" />
+            <div className="mt-2 flex gap-2">
+              <button type="button" onClick={() => setMaskOn((v) => !v)}
+                className={`min-h-[36px] flex-1 rounded-full text-[12px] font-semibold ${maskActive ? 'bg-[#F378B4]/25 text-[#F9C7DF]' : 'bg-white/10 text-[#F4EFE6]'}`}>
+                {maskActive ? 'Mask on' : 'Mask off'}
+              </button>
+              <button type="button" onClick={() => {
+                const m = maskRef.current;
+                const mctx = m ? m.getContext('2d') : null;
+                if (m && mctx) mctx.clearRect(0, 0, m.width, m.height);
+                setMaskHasPaint(false);
+                applyRecolor();
+                render();
+              }}
+                className="min-h-[36px] flex-1 rounded-full bg-white/10 text-[12px] font-semibold active:bg-white/20">
+                Clear mask
+              </button>
+            </div>
           </div>
         )}
         {tool === 'adjust' && (
