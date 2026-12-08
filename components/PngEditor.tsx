@@ -12,7 +12,8 @@
  * so a stroke lands on exactly what the user sees.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Undo2, Redo2, X, Grid2x2, Droplet, Paintbrush, Eraser, SlidersHorizontal, Check, Lasso } from 'lucide-react';
+import { parseAbr, type AbrBrush } from '../services/abrImport';
+import { Undo2, Redo2, X, Grid2x2, Droplet, Paintbrush, Eraser, SlidersHorizontal, Check, Lasso, Sparkles } from 'lucide-react';
 import type { SceneNode } from '../types';
 
 const MAX_DIM = 1024;
@@ -67,11 +68,36 @@ function shiftHue(r: number, g: number, b: number, deg: number, k: number): [num
   ];
 }
 
+const GUIDES: { title: string; steps: { tool: Tool; hint: string; hue?: number; strength?: number }[] }[] = [
+  {
+    title: 'Riso recolor',
+    steps: [
+      { tool: 'recolor', hue: 120, hint: 'Slide hue until the ink lands on your palette. Alpha stays untouched.' },
+      { tool: 'adjust', hint: 'Nudge contrast if the riso ink feels flat, then commit.' },
+    ],
+  },
+  {
+    title: 'Swap one color',
+    steps: [
+      { tool: 'mask', hint: 'Paint pink over just the parts you want to change.' },
+      { tool: 'recolor', hue: 120, hint: 'The hue now bites only inside your mask.' },
+    ],
+  },
+  {
+    title: 'Clean cutout',
+    steps: [
+      { tool: 'erase', hint: 'Trim the edge. The checkerboard shows what is truly gone.' },
+      { tool: 'brush', hint: 'Touch up holes with the brush, then commit.' },
+    ],
+  },
+];
+
 export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngEditorProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const dispRef = useRef<HTMLCanvasElement | null>(null);
   const workRef = useRef<HTMLCanvasElement | null>(null);   // base bitmap (destructive edits)
   const recolRef = useRef<HTMLCanvasElement | null>(null);  // recolored cache
+  const stampTintRef = useRef<{ key: string; canvas: HTMLCanvasElement } | null>(null);
   const maskRef = useRef<HTMLCanvasElement | null>(null);   // painted mask (white strokes)
   const tintRef = useRef<HTMLCanvasElement | null>(null);   // magenta tint of the mask, for the overlay
   const tmpRef = useRef<HTMLCanvasElement | null>(null);    // composite scratch
@@ -90,6 +116,12 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
   const [maskOn, setMaskOn] = useState(true);
   const [maskHasPaint, setMaskHasPaint] = useState(false);
   const [maskTick, setMaskTick] = useState(0);
+  const [abrBrushes, setAbrBrushes] = useState<AbrBrush[] | null>(null);
+  const [abrStamp, setAbrStamp] = useState<number | null>(null);
+  const [abrThumbs, setAbrThumbs] = useState<string[]>([]);
+  const [abrErr, setAbrErr] = useState('');
+  const [guide, setGuide] = useState<{ title: string; step: number } | null>(null);
+  const [guidesOpen, setGuidesOpen] = useState(false);
   const [dims, setDims] = useState({ w: 0, h: 0 });
   const [histTick, setHistTick] = useState(0); // re-render undo/redo availability
   const [loaded, setLoaded] = useState(false);
@@ -173,6 +205,96 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     }
     rctx.putImageData(dst, 0, 0);
   }, [hue, strength, maskActive]);
+
+  /* ── .abr stamp brushes ── */
+  const stampCanvas = useCallback((idx: number, color: string): HTMLCanvasElement | null => {
+    const list = abrBrushes;
+    if (!list || idx < 0 || idx >= list.length) return null;
+    const key = `${idx}:${color}`;
+    if (stampTintRef.current && stampTintRef.current.key === key) return stampTintRef.current.canvas;
+    const tip = list[idx];
+    const c = document.createElement('canvas');
+    c.width = tip.width; c.height = tip.height;
+    const x = c.getContext('2d');
+    if (!x) return null;
+    const [r, g, b] = hexToRgb(color);
+    const img = x.createImageData(tip.width, tip.height);
+    for (let i = 0; i < tip.alpha.length; i++) {
+      img.data[i * 4] = r; img.data[i * 4 + 1] = g; img.data[i * 4 + 2] = b;
+      img.data[i * 4 + 3] = tip.alpha[i];
+    }
+    x.putImageData(img, 0, 0);
+    stampTintRef.current = { key, canvas: c };
+    return c;
+  }, [abrBrushes]);
+
+  const loadAbr = useCallback(async (file: File) => {
+    try {
+      const buf = await file.arrayBuffer();
+      const res = await parseAbr(buf);
+      setAbrBrushes(res.brushes);
+      setAbrStamp(0);
+      setAbrErr('');
+      const thumbs = res.brushes.slice(0, 24).map((t) => {
+        const c = document.createElement('canvas');
+        const sc = Math.min(1, 28 / Math.max(t.width, t.height));
+        c.width = Math.max(1, Math.round(t.width * sc));
+        c.height = Math.max(1, Math.round(t.height * sc));
+        const x = c.getContext('2d');
+        if (!x) return '';
+        const img = x.createImageData(c.width, c.height);
+        for (let y = 0; y < c.height; y++) {
+          for (let px = 0; px < c.width; px++) {
+            const si = Math.min(t.alpha.length - 1, Math.floor(y / sc) * t.width + Math.floor(px / sc));
+            const di = (y * c.width + px) * 4;
+            img.data[di] = 244; img.data[di + 1] = 239; img.data[di + 2] = 230;
+            img.data[di + 3] = t.alpha[si];
+          }
+        }
+        x.putImageData(img, 0, 0);
+        return c.toDataURL('image/png');
+      });
+      setAbrThumbs(thumbs);
+    } catch (e) {
+      setAbrErr(e instanceof Error ? e.message : 'That file did not read as a brush pack');
+      setAbrBrushes(null);
+      setAbrStamp(null);
+      setAbrThumbs([]);
+    }
+  }, []);
+
+  const applyGuideStep = (i: number) => {
+    const g = GUIDES.find((x) => x.title === guide?.title);
+    if (!g) return;
+    const st = g.steps[i];
+    setTool(st.tool);
+    if (st.hue !== undefined) setHue(st.hue);
+    if (st.strength !== undefined) setStrength(st.strength);
+  };
+
+  const startGuide = (title: string) => {
+    setGuide({ title, step: 0 });
+    const g = GUIDES.find((x) => x.title === title);
+    if (g) {
+      const st = g.steps[0];
+      setTool(st.tool);
+      if (st.hue !== undefined) setHue(st.hue);
+      if (st.strength !== undefined) setStrength(st.strength);
+    }
+  };
+
+  const nextGuide = () => {
+    if (!guide) return;
+    const g = GUIDES.find((x) => x.title === guide.title);
+    if (!g) return;
+    if (guide.step + 1 >= g.steps.length) {
+      setGuide(null);
+      onAnnounce('Guide done');
+    } else {
+      setGuide({ ...guide, step: guide.step + 1 });
+      applyGuideStep(guide.step + 1);
+    }
+  };
 
   /* ── composite: unfiltered base + the effect clipped to the mask on top ── */
   const drawComposite = useCallback((tctx: CanvasRenderingContext2D, srcC: HTMLCanvasElement, dx: number, dy: number, dw: number, dh: number, fOverride?: string) => {
@@ -334,6 +456,27 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
     if (!work) return;
     const wctx = work.getContext('2d', { willReadFrequently: true });
     if (!wctx) return;
+    if (tool === 'brush' && abrStamp !== null && abrBrushes) {
+      /* stamp brush: dab the .abr tip along the path, tinted with the brush color */
+      const tip = abrBrushes[abrStamp];
+      const tc = stampCanvas(abrStamp, brushColor);
+      if (!tc) return;
+      const scale = brushSize / Math.max(tip.width, tip.height);
+      const w = tip.width * scale, h = tip.height * scale;
+      const step = Math.max(2, brushSize / 4);
+      const dab = (x: number, y: number) => wctx.drawImage(tc, x - w / 2, y - h / 2, w, h);
+      const last = lastPtRef.current;
+      if (last) {
+        const dx = pt.x - last.x, dy = pt.y - last.y;
+        const dist = Math.hypot(dx, dy);
+        const n = Math.max(1, Math.round(dist / step));
+        for (let i = 1; i <= n; i++) dab(last.x + (dx * i) / n, last.y + (dy * i) / n);
+      } else {
+        dab(pt.x, pt.y);
+      }
+      lastPtRef.current = pt;
+      return;
+    }
     if (tool === 'mask') {
       /* mask strokes: opaque white into the mask canvas */
       wctx.save();
@@ -465,6 +608,10 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
             className={`grid h-9 w-9 place-items-center rounded-xl active:bg-white/10 ${checker ? 'text-[#F4EFE6]' : 'opacity-40'}`}>
             <Grid2x2 size={17} strokeWidth={1.75} />
           </button>
+          <button type="button" aria-label="Guides" onClick={() => setGuidesOpen((o) => !o)}
+            className={`grid h-9 w-9 place-items-center rounded-xl active:bg-white/10 ${guidesOpen || guide ? 'text-[#FF7A45]' : ''}`}>
+            <Sparkles size={17} strokeWidth={1.75} />
+          </button>
           <button type="button" aria-label="Close editor" onClick={onClose}
             className="grid h-9 w-9 place-items-center rounded-xl active:bg-white/10">
             <X size={19} strokeWidth={1.75} />
@@ -554,6 +701,39 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
             </div>
           </div>
         )}
+        {guidesOpen && (
+          <div className="absolute right-3 top-[54px] z-20 w-52 rounded-2xl border border-white/10 bg-[#1C1C1F] p-1.5 shadow-2xl">
+            <p className="px-2.5 pb-1 pt-1.5 font-mono-tabular text-[9px] uppercase tracking-wider text-[#9A9892]">Guided edits</p>
+            {GUIDES.map((g) => (
+              <button key={g.title} type="button"
+                onClick={() => { startGuide(g.title); setGuidesOpen(false); }}
+                className="block w-full rounded-xl px-2.5 py-2 text-left text-[13px] font-medium active:bg-white/5">
+                {g.title}
+              </button>
+            ))}
+          </div>
+        )}
+        {guide && (() => {
+          const g = GUIDES.find((x) => x.title === guide.title);
+          if (!g) return null;
+          const st = g.steps[guide.step];
+          return (
+            <div className="mx-3 mb-2 rounded-2xl bg-[#FF7A45]/10 px-4 py-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF7A45]">{g.title} · {guide.step + 1}/{g.steps.length}</span>
+                <div className="flex items-center gap-1">
+                  <button type="button" onClick={nextGuide}
+                    className="rounded-full bg-[#FF7A45]/20 px-3 py-1 text-[11px] font-bold text-[#FF7A45] active:bg-[#FF7A45]/30">Next</button>
+                  <button type="button" aria-label="End guide" onClick={() => setGuide(null)}
+                    className="grid h-7 w-7 place-items-center rounded-full active:bg-white/10">
+                    <X size={13} strokeWidth={2} />
+                  </button>
+                </div>
+              </div>
+              <p className="mt-0.5 text-[12px] leading-snug text-[#F4EFE6]">{st.hint}</p>
+            </div>
+          );
+        })()}
         {(tool === 'brush' || tool === 'erase') && (
           <div className="rounded-2xl bg-white/[0.05] px-4 py-3">
             <div className="flex items-center justify-between">
@@ -571,6 +751,31 @@ export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngE
                     className={`h-7 w-7 rounded-lg border ${brushColor === c ? 'border-[#EB631B] ring-1 ring-[#EB631B]' : 'border-white/10'}`}
                     style={{ backgroundColor: c }} />
                 ))}
+              </div>
+            )}
+            {tool === 'brush' && (
+              <div className="mt-2 rounded-xl bg-white/[0.04] px-3 py-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold">.abr stamps</span>
+                  <label className="cursor-pointer rounded-full bg-white/10 px-2.5 py-1 font-mono-tabular text-[9px] uppercase tracking-wider active:bg-white/20">
+                    {abrBrushes ? 'Swap pack' : 'Load .abr'}
+                    <input type="file" accept=".abr" className="hidden"
+                      onChange={(e) => { const f = e.target.files && e.target.files[0]; if (f) void loadAbr(f); e.currentTarget.value = ''; }} />
+                  </label>
+                </div>
+                {abrErr && <p className="mt-1 text-[10px] leading-snug text-[#F9C7DF]">{abrErr}</p>}
+                {abrBrushes && (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {abrBrushes.slice(0, 24).map((b, i) => (
+                      <button key={i} type="button" aria-label={`Stamp ${b.name}`}
+                        onClick={() => setAbrStamp(i)}
+                        title={b.name}
+                        className={`flex h-9 w-9 items-center justify-center rounded-lg border ${abrStamp === i ? 'border-[#EB631B] ring-1 ring-[#EB631B]' : 'border-white/10'}`}>
+                        {abrThumbs[i] && <img src={abrThumbs[i]} alt="" className="max-h-7 max-w-7" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
