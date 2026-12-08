@@ -222,6 +222,7 @@ interface StudioSheetProps {
   onAnnounce: (msg: string) => void;
   onSwapBlockIcon?: (nodeId: string, iconName: string) => void;
   onOpenIconSearch?: (nodeId: string, atomId: string, iconName: string) => void;
+  onEditPixels?: (id: string) => void;
   atomPick?: { nodeId: string; atomId: string; atom: BlockAtom } | null;
   onAtomEdit?: (nodeId: string, atomId: string, patch: { css?: Record<string, string>; text?: string; icon?: string; src?: string }) => void;
   onClearAtom?: () => void;
@@ -358,6 +359,7 @@ export const StudioSheet: React.FC<StudioSheetProps> = ({
   onDropCatalogue,
   onSwapBlockIcon,
   onOpenIconSearch,
+  onEditPixels,
   atomPick,
   onAtomEdit,
   onClearAtom,
@@ -1431,6 +1433,13 @@ const RB_COUNT = BENCHO_BLOCKS.filter((b) => b.source === 'reactbits').length;
                 {/* IMAGE SOURCE CONTROLS */}
                 {selectedNode.type === 'image' && (
                   <section className="space-y-2 pt-1 border-t border-slate-200 dark:border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => onEditPixels?.(selectedNode.id)}
+                      className="mb-2 flex w-full min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#EB631B] text-[13px] font-bold text-white active:brightness-95"
+                    >
+                      Edit pixels
+                    </button>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400">Image Asset</span>
                       <label className="min-h-[34px] px-2.5 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-semibold text-[#13151A] dark:text-[#F4EFE6] flex items-center gap-1 cursor-pointer">

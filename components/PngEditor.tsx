@@ -1,0 +1,527 @@
+/**
+ * PNG editor: a full-screen pixel editor for image nodes.
+ *
+ * Alpha is the contract: the checkerboard shows what is transparent, the
+ * recolor tool shifts hue without ever touching a pixel's alpha, and the
+ * export round-trips back onto the board (or out to Drive) as a real PNG
+ * with its alpha channel intact.
+ *
+ * Working model: the base bitmap holds the user's destructive edits (brush
+ * strokes, erasing). Recolor and adjustments stay live transforms; painting
+ * while either is non-neutral bakes the current look into the base first,
+ * so a stroke lands on exactly what the user sees.
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Undo2, Redo2, X, Grid2x2, Droplet, Paintbrush, Eraser, SlidersHorizontal, Check } from 'lucide-react';
+import type { SceneNode } from '../types';
+
+const MAX_DIM = 1024;
+const UNDO_CAP = 8;
+
+const SWATCHES = ['#EB631B', '#F59E0B', '#2563EB', '#059669', '#A7A6E8', '#F3B8C9', '#F4EFE6', '#13151A'];
+
+type Tool = 'recolor' | 'brush' | 'erase' | 'adjust';
+
+interface PngEditorProps {
+  node: SceneNode;
+  onClose: () => void;
+  onCommit: (dataUrl: string) => void;
+  onDrive: (dataUrl: string, name: string) => void;
+  onAnnounce: (msg: string) => void;
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+/* rgb -> hsl -> shift hue -> rgb, alpha untouched */
+function shiftHue(r: number, g: number, b: number, deg: number, k: number): [number, number, number] {
+  const rn = r / 255, gn = g / 255, bn = b / 255;
+  const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  let h = 0, s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) / 6;
+    else if (max === gn) h = ((bn - rn) / d + 2) / 6;
+    else h = ((rn - gn) / d + 4) / 6;
+  }
+  h = (h + deg / 360) % 1;
+  if (h < 0) h += 1;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const hue2rgb = (t: number) => {
+    let tt = t; if (tt < 0) tt += 1; if (tt > 1) tt -= 1;
+    if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+    if (tt < 1 / 2) return q;
+    if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+    return p;
+  };
+  const out = s === 0 ? [l, l, l] : [hue2rgb(h + 1 / 3), hue2rgb(h), hue2rgb(h - 1 / 3)];
+  return [
+    Math.round((rn + (out[0] * 255 - rn) * k)),
+    Math.round((gn + (out[1] * 255 - gn) * k)),
+    Math.round((bn + (out[2] * 255 - bn) * k)),
+  ];
+}
+
+export function PngEditor({ node, onClose, onCommit, onDrive, onAnnounce }: PngEditorProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const dispRef = useRef<HTMLCanvasElement | null>(null);
+  const workRef = useRef<HTMLCanvasElement | null>(null);   // base bitmap (destructive edits)
+  const recolRef = useRef<HTMLCanvasElement | null>(null);  // recolored cache
+  const undoRef = useRef<ImageData[]>([]);
+  const redoRef = useRef<ImageData[]>([]);
+  const paintingRef = useRef(false);
+  const lastPtRef = useRef<{ x: number; y: number } | null>(null);
+
+  const [tool, setTool] = useState<Tool>('recolor');
+  const [hue, setHue] = useState(0);
+  const [strength, setStrength] = useState(1);
+  const [brushSize, setBrushSize] = useState(28);
+  const [brushColor, setBrushColor] = useState('#EB631B');
+  const [adj, setAdj] = useState({ b: 100, c: 100, s: 100 });
+  const [checker, setChecker] = useState(true);
+  const [dims, setDims] = useState({ w: 0, h: 0 });
+  const [histTick, setHistTick] = useState(0); // re-render undo/redo availability
+  const [loaded, setLoaded] = useState(false);
+
+  const name = (node.name || 'image').replace(/\.[a-z]+$/i, '');
+
+  const filterCss = `brightness(${adj.b}%) contrast(${adj.c}%) saturate(${adj.s}%)`;
+  const transformActive = hue !== 0 || strength !== 1 || adj.b !== 100 || adj.c !== 100 || adj.s !== 100;
+
+  /* ── load the bitmap ── */
+  useEffect(() => {
+    let dead = false;
+    const src = node.imageUrl || '';
+    const im = new Image();
+    if (src.startsWith('http')) im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      if (dead) return;
+      const scale = Math.min(1, MAX_DIM / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * scale));
+      const h = Math.max(1, Math.round(im.naturalHeight * scale));
+      const work = document.createElement('canvas');
+      work.width = w; work.height = h;
+      const wctx = work.getContext('2d', { willReadFrequently: true });
+      if (!wctx) return;
+      wctx.drawImage(im, 0, 0, w, h);
+      workRef.current = work;
+      const rec = document.createElement('canvas');
+      rec.width = w; rec.height = h;
+      recolRef.current = rec;
+      try {
+        undoRef.current = [wctx.getImageData(0, 0, w, h)];
+      } catch { undoRef.current = []; }
+      redoRef.current = [];
+      setDims({ w, h });
+      setHistTick((t) => t + 1);
+      setLoaded(true);
+    };
+    im.onerror = () => { if (!dead) onAnnounce('Could not open that image'); };
+    im.src = src;
+    return () => { dead = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [node.id]);
+
+  /* ── recolor cache: base + hue shift, alpha preserved ── */
+  const applyRecolor = useCallback(() => {
+    const work = workRef.current, rec = recolRef.current;
+    if (!work || !rec) return;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    const rctx = rec.getContext('2d', { willReadFrequently: true });
+    if (!wctx || !rctx) return;
+    const src = wctx.getImageData(0, 0, work.width, work.height);
+    const dst = rctx.createImageData(work.width, work.height);
+    const s = src.data, d = dst.data;
+    const k = strength;
+    for (let i = 0; i < s.length; i += 4) {
+      const a = s[i + 3];
+      d[i + 3] = a;
+      if (a === 0) { d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; continue; }
+      if (hue === 0 || k === 0) {
+        d[i] = s[i]; d[i + 1] = s[i + 1]; d[i + 2] = s[i + 2];
+      } else {
+        const [r, g, b] = shiftHue(s[i], s[i + 1], s[i + 2], hue, k);
+        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+      }
+    }
+    rctx.putImageData(dst, 0, 0);
+  }, [hue, strength]);
+
+  /* ── display render ── */
+  const render = useCallback(() => {
+    const disp = dispRef.current, rec = recolRef.current;
+    if (!disp || !rec) return;
+    const dctx = disp.getContext('2d');
+    if (!dctx) return;
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const cw = wrap.clientWidth, ch = wrap.clientHeight;
+    if (disp.width !== cw || disp.height !== ch) { disp.width = cw; disp.height = ch; }
+    dctx.clearRect(0, 0, cw, ch);
+    const scale = Math.min(cw / rec.width, ch / rec.height) * 0.92;
+    const w = rec.width * scale, h = rec.height * scale;
+    const x = (cw - w) / 2, y = (ch - h) / 2;
+    dctx.imageSmoothingEnabled = true;
+    dctx.imageSmoothingQuality = 'high';
+    dctx.filter = filterCss;
+    /* while transforms are neutral the strokes just painted live on the base;
+       draw that, so the user sees their stroke immediately */
+    const work = workRef.current;
+    const srcC = transformActive ? rec : (work || rec);
+    dctx.drawImage(srcC, x, y, w, h);
+    dctx.filter = 'none';
+    disp.dataset.scale = String(scale);
+    disp.dataset.ox = String(x);
+    disp.dataset.oy = String(y);
+  }, [filterCss, transformActive]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    applyRecolor();
+    render();
+  }, [loaded, applyRecolor, render]);
+
+  /* re-render on resize */
+  useEffect(() => {
+    if (!loaded) return;
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const ro = new ResizeObserver(() => render());
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [loaded, render]);
+
+  /* ── history ── */
+  const pushUndo = useCallback(() => {
+    const work = workRef.current;
+    if (!work) return;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    if (!wctx) return;
+    try {
+      undoRef.current.push(wctx.getImageData(0, 0, work.width, work.height));
+      if (undoRef.current.length > UNDO_CAP + 1) undoRef.current.shift();
+      redoRef.current = [];
+      setHistTick((t) => t + 1);
+    } catch { /* tainted */ }
+  }, []);
+
+  const bakeTransforms = useCallback(() => {
+    /* paint lands on what the user sees: bake recolor + adjustments into base */
+    const work = workRef.current, rec = recolRef.current;
+    if (!work || !rec || !transformActive) return;
+    pushUndo();
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    if (!wctx) return;
+    wctx.save();
+    wctx.filter = filterCss;
+    wctx.clearRect(0, 0, work.width, work.height);
+    wctx.drawImage(rec, 0, 0);
+    wctx.restore();
+    setHue(0); setStrength(1); setAdj({ b: 100, c: 100, s: 100 });
+  }, [transformActive, filterCss, pushUndo]);
+
+  const undo = useCallback(() => {
+    const work = workRef.current;
+    if (!work || undoRef.current.length <= 1) return;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    if (!wctx) return;
+    try {
+      const cur = wctx.getImageData(0, 0, work.width, work.height);
+      const prev = undoRef.current[undoRef.current.length - 1];
+      undoRef.current.pop();
+      redoRef.current.push(cur);
+      wctx.putImageData(prev, 0, 0);
+      setHue(0); setStrength(1); setAdj({ b: 100, c: 100, s: 100 });
+      setHistTick((t) => t + 1);
+      applyRecolor();
+      render();
+    } catch { /* tainted */ }
+  }, [applyRecolor, render]);
+
+  const redo = useCallback(() => {
+    const work = workRef.current;
+    if (!work || redoRef.current.length === 0) return;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    if (!wctx) return;
+    try {
+      const cur = wctx.getImageData(0, 0, work.width, work.height);
+      const next = redoRef.current[redoRef.current.length - 1];
+      redoRef.current.pop();
+      undoRef.current.push(cur);
+      wctx.putImageData(next, 0, 0);
+      setHistTick((t) => t + 1);
+      applyRecolor();
+      render();
+    } catch { /* tainted */ }
+  }, [applyRecolor, render]);
+
+  /* ── painting ── */
+  const toNatural = (e: PointerEvent | React.PointerEvent) => {
+    const disp = dispRef.current;
+    if (!disp) return null;
+    const r = disp.getBoundingClientRect();
+    const scale = parseFloat(disp.dataset.scale || '1');
+    const ox = parseFloat(disp.dataset.ox || '0');
+    const oy = parseFloat(disp.dataset.oy || '0');
+    return { x: (e.clientX - r.left - ox) / scale, y: (e.clientY - r.top - oy) / scale };
+  };
+
+  const strokeTo = useCallback((pt: { x: number; y: number }) => {
+    const work = workRef.current;
+    if (!work) return;
+    const wctx = work.getContext('2d', { willReadFrequently: true });
+    if (!wctx) return;
+    const last = lastPtRef.current;
+    wctx.save();
+    wctx.lineCap = 'round';
+    wctx.lineJoin = 'round';
+    wctx.lineWidth = brushSize;
+    if (tool === 'erase') {
+      wctx.globalCompositeOperation = 'destination-out';
+      wctx.strokeStyle = 'rgba(0,0,0,1)';
+      wctx.beginPath();
+      if (last) { wctx.moveTo(last.x, last.y); wctx.lineTo(pt.x, pt.y); }
+      else wctx.arc(pt.x, pt.y, brushSize / 2, 0, Math.PI * 2);
+      wctx.stroke();
+    } else {
+      wctx.strokeStyle = brushColor;
+      wctx.beginPath();
+      if (last) { wctx.moveTo(last.x, last.y); wctx.lineTo(pt.x, pt.y); }
+      else wctx.arc(pt.x, pt.y, brushSize / 2, 0, Math.PI * 2);
+      wctx.stroke();
+    }
+    wctx.restore();
+    lastPtRef.current = pt;
+  }, [tool, brushSize, brushColor]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (tool !== 'brush' && tool !== 'erase') return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    bakeTransforms();
+    pushUndo();
+    paintingRef.current = true;
+    lastPtRef.current = null;
+    const pt = toNatural(e);
+    if (pt) strokeTo(pt);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!paintingRef.current) return;
+    const pt = toNatural(e);
+    if (pt) strokeTo(pt);
+    if (transformActive) applyRecolor();
+    render();
+  };
+  const endStroke = () => {
+    paintingRef.current = false;
+    lastPtRef.current = null;
+  };
+
+  /* ── export ── */
+  const exportDataUrl = useCallback((): string | null => {
+    const work = workRef.current;
+    if (!work) return null;
+    try {
+      const out = document.createElement('canvas');
+      out.width = work.width; out.height = work.height;
+      const octx = out.getContext('2d');
+      if (!octx) return null;
+      applyRecolor();
+      octx.filter = filterCss;
+      octx.drawImage(recolRef.current || work, 0, 0);
+      octx.filter = 'none';
+      return out.toDataURL('image/png');
+    } catch {
+      return null;
+    }
+  }, [applyRecolor, filterCss]);
+
+  const commit = () => {
+    const url = exportDataUrl();
+    if (!url) { onAnnounce('Export blocked: that image came from another site'); return; }
+    onCommit(url);
+  };
+
+  const toDrive = () => {
+    const url = exportDataUrl();
+    if (!url) { onAnnounce('Export blocked: that image came from another site'); return; }
+    onDrive(url, `${name}-edited.png`);
+  };
+
+  const canUndo = undoRef.current.length > 1 && loaded;
+  const canRedo = redoRef.current.length > 0 && loaded;
+  void histTick;
+
+  const label = (t: Tool) => t === 'recolor' ? 'Recolor' : t === 'brush' ? 'Brush' : t === 'erase' ? 'Erase' : 'Adjust';
+
+  return (
+    <div className="fixed inset-0 z-[95] flex flex-col bg-[#141416] text-[#F4EFE6]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+      {/* header */}
+      <div className="flex items-start justify-between px-5 pt-3 pb-1">
+        <div>
+          <h2 className="text-[17px] font-bold tracking-tight">PNG editor</h2>
+          <p className="mt-0.5 font-mono-tabular text-[10px] uppercase tracking-wider text-[#FF7A45]">
+            {name}.png · {dims.w}×{dims.h} · RGBA
+          </p>
+        </div>
+        <div className="flex items-center gap-1 pt-0.5">
+          <button type="button" aria-label="Undo" disabled={!canUndo} onClick={undo}
+            className="grid h-9 w-9 place-items-center rounded-xl disabled:opacity-30 active:bg-white/10">
+            <Undo2 size={17} strokeWidth={1.75} />
+          </button>
+          <button type="button" aria-label="Redo" disabled={!canRedo} onClick={redo}
+            className="grid h-9 w-9 place-items-center rounded-xl disabled:opacity-30 active:bg-white/10">
+            <Redo2 size={17} strokeWidth={1.75} />
+          </button>
+          <button type="button" aria-label="Toggle checkerboard" onClick={() => setChecker((c) => !c)}
+            className={`grid h-9 w-9 place-items-center rounded-xl active:bg-white/10 ${checker ? 'text-[#F4EFE6]' : 'opacity-40'}`}>
+            <Grid2x2 size={17} strokeWidth={1.75} />
+          </button>
+          <button type="button" aria-label="Close editor" onClick={onClose}
+            className="grid h-9 w-9 place-items-center rounded-xl active:bg-white/10">
+            <X size={19} strokeWidth={1.75} />
+          </button>
+        </div>
+      </div>
+
+      {/* canvas */}
+      <div ref={wrapRef} className="relative mx-3 min-h-0 flex-1 overflow-hidden rounded-2xl"
+        style={checker ? {
+          backgroundColor: '#2C2C31',
+          backgroundImage: 'linear-gradient(45deg, #38383E 25%, transparent 25%, transparent 75%, #38383E 75%), linear-gradient(45deg, #38383E 25%, transparent 25%, transparent 75%, #38383E 75%)',
+          backgroundSize: '20px 20px',
+          backgroundPosition: '0 0, 10px 10px',
+        } : { backgroundColor: '#2C2C31' }}>
+        <canvas
+          ref={dispRef}
+          className="absolute inset-0 h-full w-full touch-none"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endStroke}
+          onPointerCancel={endStroke}
+        />
+        <span className="absolute bottom-2 right-3 font-mono-tabular text-[10px] tracking-wider text-[#F4EFE6]/70">FIT · 100%</span>
+      </div>
+
+      {/* tool rail */}
+      <div className="flex gap-2 px-3 pt-3">
+        {(['recolor', 'brush', 'erase', 'adjust'] as Tool[]).map((t) => {
+          const active = tool === t;
+          const Icon = t === 'recolor' ? Droplet : t === 'brush' ? Paintbrush : t === 'erase' ? Eraser : SlidersHorizontal;
+          return (
+            <button key={t} type="button" onClick={() => { setTool(t); }}
+              className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold ${active ? 'bg-[#EB631B] text-white' : 'bg-white/[0.06] text-[#F4EFE6]'}`}>
+              <Icon size={14} strokeWidth={2} />
+              {label(t)}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* tool panel */}
+      <div className="px-3 pt-2.5">
+        {tool === 'recolor' && (
+          <div className="rounded-2xl bg-white/[0.05] px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-semibold">Recolor</span>
+              <span className="flex items-center gap-1.5 rounded-full bg-[#1E2E20] px-2.5 py-1 font-mono-tabular text-[9px] uppercase tracking-wider text-[#BEF0C8]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#78DC8C]" /> alpha safe
+              </span>
+            </div>
+            <div className="mt-2 flex items-center gap-3">
+              <input type="range" min={-180} max={180} value={hue}
+                onChange={(e) => setHue(Number(e.target.value))}
+                className="min-h-[34px] flex-1 accent-[#EB631B]" />
+              <span className="w-14 font-mono-tabular text-[11px] text-[#9A9892]">{hue}°</span>
+            </div>
+            <div className="mt-1 flex items-center gap-3">
+              <input type="range" min={0} max={100} value={Math.round(strength * 100)}
+                onChange={(e) => setStrength(Number(e.target.value) / 100)}
+                className="min-h-[34px] flex-1 accent-[#EB631B]" />
+              <span className="w-14 font-mono-tabular text-[11px] text-[#9A9892]">str {Math.round(strength * 100)}%</span>
+            </div>
+            <div className="mt-2 flex gap-2">
+              {SWATCHES.map((c) => (
+                <button key={c} type="button" aria-label={`Set hue from ${c}`}
+                  onClick={() => {
+                    const [r, g, b] = hexToRgb(c);
+                    // find the hue that carries the current ink to this swatch
+                    const [, hh] = (() => {
+                      const mx = Math.max(r, g, b) / 255, mn = Math.min(r, g, b) / 255;
+                      let h0 = 0;
+                      if (mx !== mn) {
+                        const rr = r / 255, gg = g / 255, bb = b / 255, d = mx - mn;
+                        if (mx === rr) h0 = ((gg - bb) / d + (gg < bb ? 6 : 0)) / 6;
+                        else if (mx === gg) h0 = ((bb - rr) / d + 2) / 6;
+                        else h0 = ((rr - gg) / d + 4) / 6;
+                      }
+                      return [0, h0 * 360];
+                    })();
+                    setHue(Math.round(hh));
+                    setStrength(1);
+                  }}
+                  className="h-7 w-7 rounded-lg border border-white/10"
+                  style={{ backgroundColor: c }} />
+              ))}
+            </div>
+          </div>
+        )}
+        {(tool === 'brush' || tool === 'erase') && (
+          <div className="rounded-2xl bg-white/[0.05] px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-semibold">{tool === 'brush' ? 'Brush' : 'Erase'}</span>
+              <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[#9A9892]">{brushSize}px</span>
+            </div>
+            <input type="range" min={2} max={120} value={brushSize}
+              onChange={(e) => setBrushSize(Number(e.target.value))}
+              className="mt-1 min-h-[34px] w-full accent-[#EB631B]" />
+            {tool === 'brush' && (
+              <div className="mt-1.5 flex gap-2">
+                {SWATCHES.map((c) => (
+                  <button key={c} type="button" aria-label={`Brush ${c}`}
+                    onClick={() => setBrushColor(c)}
+                    className={`h-7 w-7 rounded-lg border ${brushColor === c ? 'border-[#EB631B] ring-1 ring-[#EB631B]' : 'border-white/10'}`}
+                    style={{ backgroundColor: c }} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {tool === 'adjust' && (
+          <div className="rounded-2xl bg-white/[0.05] px-4 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-semibold">Adjust</span>
+              <button type="button" onClick={() => setAdj({ b: 100, c: 100, s: 100 })}
+                className="rounded-full bg-white/10 px-2.5 py-1 font-mono-tabular text-[9px] uppercase tracking-wider">reset</button>
+            </div>
+            {([['b', 'Brightness'], ['c', 'Contrast'], ['s', 'Saturation']] as const).map(([k, lbl]) => (
+              <div key={k} className="mt-1.5 flex items-center gap-3">
+                <span className="w-20 text-[11px] text-[#9A9892]">{lbl}</span>
+                <input type="range" min={20} max={200} value={adj[k]}
+                  onChange={(e) => setAdj({ ...adj, [k]: Number(e.target.value) })}
+                  className="min-h-[34px] flex-1 accent-[#EB631B]" />
+                <span className="w-10 font-mono-tabular text-[11px] text-[#9A9892]">{adj[k]}%</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* export row */}
+      <div className="flex items-center gap-2.5 px-3 pb-3 pt-3" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <button type="button" onClick={commit}
+          className="flex min-h-[48px] flex-[1.3] items-center justify-center gap-1.5 rounded-full bg-[#EB631B] text-[15px] font-bold text-white active:brightness-95">
+          <Check size={16} strokeWidth={2.25} /> Back on the board
+        </button>
+        <button type="button" onClick={toDrive}
+          className="flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-white/[0.06] text-[15px] font-semibold active:bg-white/10">
+          PNG to Drive
+        </button>
+      </div>
+    </div>
+  );
+}

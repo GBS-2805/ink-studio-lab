@@ -66,7 +66,8 @@ import { loadWheelSettings, subscribeWheelSettings, WHEEL_ACCENTS } from './serv
 import { ArtboardPanel } from './components/ArtboardPanel';
 import { BoardsScreen } from './components/BoardsScreen';
 import { renderBoardThumb } from './services/boardThumb';
-import { boardCloud, type BoardMeta } from './services/boardCloud';
+import { boardCloud, uploadPoster, type BoardMeta } from './services/boardCloud';
+import { PngEditor } from './components/PngEditor';
 
 const MAX_HISTORY = 100;
 
@@ -137,6 +138,7 @@ export const App: React.FC = () => {
   const [activeTool, setActiveTool] = useState<ToolId>('select');
   const [activeAsset, setActiveAsset] = useState<'shapes' | 'kits' | 'images' | 'icons' | 'figma'>('shapes');
   const [activeSheet, setActiveSheet] = useState<SheetTab>(null);
+  const [pngEditId, setPngEditId] = useState<string | null>(null);
   const [sourceFor, setSourceFor] = useState<string | null>(null);
   const [wheelSettingsOpen, setWheelSettingsOpen] = useState(false);
   const [wheelPalette, setWheelPalette] = useState<'goo' | 'heat'>(() => loadWheelSettings().palette);
@@ -1726,6 +1728,7 @@ export const App: React.FC = () => {
         onMotionChange={(patch) => setMotion((prev) => ({ ...prev, ...patch }))}
         onSelectIds={setSelectedIds}
         onUpdateNode={handleUpdateNode}
+        onEditPixels={(id) => setPngEditId(id)}
         onOpenMotionSheet={() => setActiveSheet('motion')}
         onAnnounce={announce}
       />)}
@@ -1781,6 +1784,33 @@ export const App: React.FC = () => {
 
         {/* Accessibility tester: bencho block ecosystem only */}
         <TesterOverlay nodes={nodes} selectedIds={selectedIds} underSheet={activeSheet !== null} />
+        {/* PNG editor: full-screen pixel editing for image nodes */}
+        {(() => {
+          const pn = pngEditId ? nodes.find((n) => n.id === pngEditId && n.type === 'image') : null;
+          if (!pn) return null;
+          return (
+            <PngEditor
+              node={pn}
+              onClose={() => setPngEditId(null)}
+              onCommit={(dataUrl) => {
+                handleUpdateNode(pn.id, { imageUrl: dataUrl }, true);
+                announce('Edited pixels back on the board');
+                setPngEditId(null);
+              }}
+              onDrive={(dataUrl, name) => {
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                void uploadPoster(name, dataUrl, 0, 0);
+                announce('PNG downloaded');
+              }}
+              onAnnounce={announce}
+            />
+          );
+        })()}
         {!dsOpen && (
           <button
             onClick={() => setDsOpen(true)}
@@ -2134,6 +2164,7 @@ export const App: React.FC = () => {
           setActiveTool(t);
         }}
         onUpdateNode={handleUpdateNode}
+        onEditPixels={(id) => setPngEditId(id)}
         onOpenSource={handleOpenSource}
         onCommitNodes={commitNodes}
         onSelectIds={setSelectedIds}
