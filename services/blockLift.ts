@@ -103,10 +103,15 @@ export function extractTree(doc: Document): LiftEl | null {
       return { fba, fbd };
     } catch { return null; }
   };
-  const walk = (el: Element, parentOp = 1): LiftEl | null => {
+  const walk = (el: Element, parentOp = 1, clip?: { x1: number; y1: number; x2: number; y2: number }): LiftEl | null => {
     const cs = doc.defaultView!.getComputedStyle(el);
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return null;
+    /* WYSIWYG: the lift maps only the visible window. Content scrolled out of
+       an inner scroller (a chat list autoscrolls to its last message) or laid
+       out past the block's own box is clipped in the live block and must not
+       lift, or it spills dark text above the card onto the board. */
+    if (clip && (r.right <= clip.x1 + 1 || r.left >= clip.x2 - 1 || r.bottom <= clip.y1 + 1 || r.top >= clip.y2 - 1)) return null;
     /* the live block hides pieces at rest (the chat scroll-to-bottom pill sits
        at opacity 0 until scrolled): a hidden subtree must not lift at all.
        The old floor clamped 0 to 0.02 and the pill lifted fully visible. */
@@ -119,7 +124,20 @@ export function extractTree(doc: Document): LiftEl | null {
       .filter(Boolean)
       .join(' ');
     const kids: LiftEl[] = [];
-    for (const ch of Array.from(el.children)) { const k = walk(ch, op); if (k) kids.push(k); }
+    /* a scrolled inner container narrows the visible window for its children:
+       their rects are viewport-relative, so scrolled-out rows measure outside
+       the scroller's client box and are skipped by the clip check above */
+    let childClip = clip;
+    if (el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0) {
+      const cr = el.getBoundingClientRect();
+      childClip = {
+        x1: Math.max(clip ? clip.x1 : -1e9, cr.left),
+        y1: Math.max(clip ? clip.y1 : -1e9, cr.top),
+        x2: Math.min(clip ? clip.x2 : 1e9, cr.right),
+        y2: Math.min(clip ? clip.y2 : 1e9, cr.bottom),
+      };
+    }
+    for (const ch of Array.from(el.children)) { const k = walk(ch, op, childClip); if (k) kids.push(k); }
     const bgImg = cs.backgroundImage;
     const bgUrl = bgImg && bgImg.includes('url(')
       ? bgImg.slice(bgImg.indexOf('url(') + 4, bgImg.lastIndexOf(')')).replace(/["']/g, '') : null;
@@ -171,7 +189,7 @@ export function extractTree(doc: Document): LiftEl | null {
       kids,
     };
   };
-  return walk(root, 1);
+  return walk(root, 1, { x1: rr.left, y1: rr.top, x2: rr.right, y2: rr.bottom });
 }
 
 /* ---- icon matching: tabler/lucide class names -> catalog icon nodes ---- */

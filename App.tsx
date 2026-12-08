@@ -43,7 +43,8 @@ import {
   STARTER_TOKENS,
 } from './services/kitsData';
 import type { AtomInfo } from './types';
-import { BENCHO_BLOCKS, buildBenchoNodes, buildBlockssoNodes, buildBeuiNodes } from './services/benchoKit';
+import { BENCHO_BLOCKS, buildBenchoNodes, buildBlockssoNodes, buildBeuiNodes, type BenchoBlock } from './services/benchoKit';
+import { NAT_W, NAT_H, STRIP_CSS, BG_STRIP_CSS } from './components/LKLayer';
 import { liftFromIframe, scaleNodes } from './services/blockLift';
 import { buildCardNodes, buildCatalogueNodes, materializeLkAtoms, type CatalogueItem, type CatalogueKitId } from './services/kitsCatalogue';
 import { KIT_CATALOG } from './services/kitsData';
@@ -649,16 +650,107 @@ export const App: React.FC = () => {
     return { center, keepVisible: { x1: tl.x, y1: tl.y, x2: br.x, y2: br.y } };
   }, [viewport.panX, viewport.panY, viewport.zoom, artboard.x, artboard.y, artboard.width, artboard.height]);
 
+  /* Drop-as-default (Phase 2 item 1): a blocks.so block lands already lifted
+     into real editable pieces. The raw block node is used only to compute
+     placement and size; it is never committed, so the block frame and ATOMS
+     chip never appear and no Lift button is needed. The offscreen iframe
+     mirrors the live block frame exactly (NAT_W x NAT_H, same chrome strip)
+     so the lift matches the proven spike. If the lift cannot run, the raw
+     block lands instead so a drop never loses the piece. */
+  const liftDropBs = useCallback(
+    (block: BenchoBlock, center: { x: number; y: number }, keepVisible?: { x1: number; y1: number; x2: number; y2: number }) => {
+      const raw = placeClearOf(nodesRef.current, buildBlockssoNodes(tokens, center, block), keepVisible);
+      const target = raw[0];
+      if (!target) return;
+      const bsSlug = block.id.replace(/^bs-/, '');
+      const host = document.createElement('div');
+      host.setAttribute('aria-hidden', 'true');
+      host.style.cssText = 'position:fixed;left:-20000px;top:0;width:560px;height:380px;pointer-events:none;overflow:hidden;';
+      const ifr = document.createElement('iframe');
+      ifr.setAttribute('title', 'ink lift probe');
+      ifr.style.cssText = `width:${NAT_W}px;height:${NAT_H}px;border:0;display:block;`;
+      ifr.src = `${import.meta.env.BASE_URL}blocksso/${bsSlug}.html`;
+      host.appendChild(ifr);
+      document.body.appendChild(host);
+      void (async () => {
+        try {
+          await new Promise<void>((res) => {
+            ifr.addEventListener('load', () => res(), { once: true });
+            window.setTimeout(res, 6000);
+          });
+          const doc = ifr.contentDocument;
+          if (!doc || !doc.body) throw new Error('block doc missing');
+          /* the same chrome strip the live block frame applies, so layout
+             metrics match the rendered block */
+          if (!doc.getElementById('lk-strip')) {
+            const st = doc.createElement('style');
+            st.id = 'lk-strip';
+            st.textContent = STRIP_CSS;
+            (doc.head || doc.documentElement).appendChild(st);
+            const st2 = doc.createElement('style');
+            st2.id = 'lk-strip-bg';
+            st2.textContent = BG_STRIP_CSS;
+            (doc.head || doc.documentElement).appendChild(st2);
+          }
+          /* blocksso pages paint the body directly (#root is optional). The
+             block's own script populates the root AFTER load, so a fixed wait
+             can lift an empty shell: poll until the painted root has real
+             height, then lift. */
+          const rootEl = (doc.querySelector('#root') as HTMLElement) || doc.body;
+          let painted = false;
+          for (let i = 0; i < 40; i++) {
+            if (rootEl.getBoundingClientRect().height > 8) { painted = true; break; }
+            await new Promise((r) => window.setTimeout(r, 120));
+          }
+          if (!painted) throw new Error('block never painted');
+          try { await doc.fonts.ready; } catch { /* ignore */ }
+          await new Promise((r) => window.setTimeout(r, 120));
+          /* the block's own script keeps working after paint: chat blocks
+             stream their answers in and autoscroll the message list, so a
+             lift fired early freezes half-typed text. Wait for the page to go
+             quiet: sample a layout signature until it holds steady. */
+          const signature = () => JSON.stringify([
+            rootEl.getBoundingClientRect().height,
+            doc.body.innerText.length,
+            ...Array.from(doc.querySelectorAll('*'))
+              .filter((e) => e.scrollHeight > (e.clientHeight || 0) + 2)
+              .map((e) => e.scrollHeight + ':' + e.scrollTop),
+          ]);
+          let lastSig = signature();
+          let stable = 0;
+          for (let i = 0; i < 96 && stable < 12; i++) {
+            await new Promise((r) => window.setTimeout(r, 250));
+            const sig = signature();
+            if (sig === lastSig) stable += 1; else { stable = 0; lastSig = sig; }
+          }
+          const res = liftFromIframe(ifr, bsSlug, target.width);
+          if (!res || !res.nodes.length) throw new Error('lift produced no nodes');
+          const sc = res.sc;
+          const placed = scaleNodes(res.nodes, sc, target.x + res.offX * sc, target.y + res.offY * sc);
+          commitNodes([...nodesRef.current, ...placed], `Dropped ${block.name} as editable pieces`);
+          /* the pieces land unselected: the drop should look like the block simply arrived as itself */
+          setSelectedIds([]);
+        } catch (e) {
+          console.warn('drop lift fallback:', (e as Error)?.message || String(e));
+          commitNodes([...nodesRef.current, ...raw], `Added ${block.name} to board`);
+          setSelectedIds(raw.map((c) => c.id));
+        } finally {
+          host.remove();
+        }
+      })();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tokens, commitNodes, setSelectedIds]
+  );
+
   const handleDropBencho = useCallback(
     (blockId: string) => {
       const block = BENCHO_BLOCKS.find((b) => b.id === blockId);
       if (!block) return;
       const { center, keepVisible } = dropZone();
       if (block.kind === 'bs') {
-        const createdBs = placeClearOf(nodes, buildBlockssoNodes(tokens, center, block), keepVisible);
-        commitNodes([...nodes, ...createdBs], `Added ${block.name} to board`);
-        setSelectedIds(createdBs.map((c) => c.id));
         if (window.innerWidth < 768) setActiveSheet(null);
+        liftDropBs(block, center, keepVisible);
         return;
       }
       if (block.kind === 'be') {
@@ -675,7 +767,7 @@ export const App: React.FC = () => {
         setActiveSheet(null);
       }
     },
-    [artboard, tokens, nodes, commitNodes, dropZone]
+    [artboard, tokens, nodes, commitNodes, dropZone, liftDropBs]
   );
 
   /* Bridge spike (Phase 2 item 1): lift a blocks.so block into true editable parts. */
@@ -702,6 +794,7 @@ export const App: React.FC = () => {
       return `lifted ${placed.length} nodes, ${res.icons} icons, ${res.raw} raw, scale ${sc.toFixed(3)}|JSON|` + JSON.stringify(dump);
     };
     (window as unknown as { __inkDrop?: (blockId: string) => void }).__inkDrop = (blockId: string) => handleDropBencho(blockId);
+    (window as unknown as { __inkNodes?: () => SceneNode[] }).__inkNodes = () => nodesRef.current;
   }, [nodes, selectedIds, commitNodes, setSelectedIds, handleDropBencho]);
 
 
