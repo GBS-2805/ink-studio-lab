@@ -84,32 +84,6 @@ function TypeGlyph({ node }: { node: SceneNode }) {
   );
 }
 
-const BLOB_D =
-  'M62 6 C92 2 114 24 110 50 C107 74 96 100 66 106 C40 111 14 94 10 64 C6 36 28 10 62 6 Z';
-const CRESCENT_D =
-  'M58 18 C80 15 98 30 96 48 C84 37 62 33 46 39 C50 26 52 20 58 18 Z';
-
-function GooBlob() {
-  return (
-    <div className="absolute pointer-events-none" style={{ left: -42, bottom: -40, zIndex: 0 }}>
-      <svg width="86" height="80" viewBox="0 0 120 112" fill="none">
-        <defs>
-          <filter id="gooGrainF" x="0" y="0" width="120" height="112">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-          </filter>
-          <clipPath id="gooBlobClip">
-            <path d={BLOB_D} />
-          </clipPath>
-        </defs>
-        <path d={BLOB_D} transform="translate(3,3) rotate(2 60 56)" stroke="#AEAEE0" strokeWidth="1.5" opacity="0.9" />
-        <path d={BLOB_D} fill="#D9A6BE" stroke="#45203A" strokeWidth="3" />
-        <path d={CRESCENT_D} fill="#C77FA8" opacity="0.5" />
-        <rect width="120" height="112" filter="url(#gooGrainF)" opacity="0.14" style={{ mixBlendMode: 'multiply' }} clipPath="url(#gooBlobClip)" />
-      </svg>
-    </div>
-  );
-}
-
 function PullTab({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   return (
     <button
@@ -134,14 +108,26 @@ function PullTab({ open, onToggle }: { open: boolean; onToggle: () => void }) {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 4,
-        boxShadow: '2px 2px 8px rgba(0,0,0,0.35)',
       }}
     >
-      <span style={{ width: 12, height: 3, background: '#45203A', borderRadius: 2 }} />
-      <span style={{ width: 8, height: 3, background: '#7E4663', borderRadius: 2 }} />
-      <span style={{ width: 12, height: 3, background: '#45203A', borderRadius: 2 }} />
-      <span style={{ position: 'absolute', bottom: 6, left: 6, width: 3, height: 3, background: '#45203A', borderRadius: 1 }} />
-      <span style={{ position: 'absolute', bottom: 6, right: 6, width: 3, height: 3, background: '#45203A', borderRadius: 1 }} />
+      <span style={{ position: 'relative', width: 18, height: 18 }}>
+        {[0, 1, 2].map((k) => (
+          <span
+            key={k}
+            style={{
+              position: 'absolute',
+              left: 8 - k * 3.4,
+              top: 8 - k * 3.4,
+              width: 10,
+              height: 10,
+              border: '1.7px solid #45203A',
+              borderRadius: 2.8,
+            }}
+          />
+        ))}
+      </span>
+      <span style={{ position: 'absolute', top: 5, left: '50%', marginLeft: -1.5, width: 3, height: 3, background: '#45203A', borderRadius: 1, opacity: 0.66 }} />
+      <span style={{ position: 'absolute', bottom: 5, left: '50%', marginLeft: -1.5, width: 3, height: 3, background: '#45203A', borderRadius: 1, opacity: 0.66 }} />
       <span style={{ ...grainStyle, position: 'absolute', inset: 0, borderRadius: '13px 0 0 13px' }} />
     </button>
   );
@@ -230,8 +216,6 @@ export function LayersPanel({
           boxShadow: '0 18px 60px rgba(0,0,0,0.55)',
         }}
       >
-        <GooBlob />
-
         {/* Header */}
         <div className="px-5 pt-5 pb-3 shrink-0">
           <div className="flex items-baseline justify-between">

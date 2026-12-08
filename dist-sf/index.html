@@ -2,9 +2,9 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/ink-studio/icon-192.png" />
-    <link rel="apple-touch-icon" href="/ink-studio/icon-192.png" />
-    <link rel="manifest" href="/ink-studio/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/ink-studio-lab/icon-192.png" />
+    <link rel="apple-touch-icon" href="/ink-studio-lab/icon-192.png" />
+    <link rel="manifest" href="/ink-studio-lab/manifest.webmanifest" />
     <meta name="theme-color" content="#17151B" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Remix: Ink Studio — Vector &amp; Motion Editor</title>
@@ -36,7 +36,7 @@
         overscroll-behavior: none;
       }
     </style>
-    <script type="module" crossorigin src="https://gbs-2805.github.io/ink-studio-lab/assets/main-COkd34j4.js"></script>
+    <script type="module" crossorigin src="https://gbs-2805.github.io/ink-studio-lab/assets/main-C5PItGLj.js"></script>
     <link rel="stylesheet" crossorigin href="https://gbs-2805.github.io/ink-studio-lab/assets/style-DMfTRXQN.css">
   </head>
   <body class="bg-[#ECEEF2] dark:bg-[#0D0D0F] text-[#13151A] dark:text-[#F4EFE6]">
@@ -44,7 +44,15 @@
       <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/ink-studio/sw.js").catch(function () {});
+          navigator.serviceWorker.register("/ink-studio-lab/sw.js").catch(function () {});
+          var hadController = !!navigator.serviceWorker.controller;
+          var refreshing = false;
+          navigator.serviceWorker.addEventListener("controllerchange", function () {
+            if (!hadController) { hadController = true; return; }
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+          });
         });
       }
     </script>
