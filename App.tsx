@@ -2014,12 +2014,12 @@ export const App: React.FC = () => {
               </button>
               {canGroup && (
                 <button type="button" onClick={handleGroupSel} aria-label="Group selection" className="min-w-[40px] min-h-[40px] rounded-full bg-[#222228]/90 text-white flex items-center justify-center shadow-lg focus-ring">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="11" height="11" rx="1.5" /><rect x="10" y="10" width="11" height="11" rx="1.5" /></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.5 11.5H21.5V21.5H11.5V12.5" /><rect x="3" y="3" width="9.5" height="9.5" rx="1" /></svg>
                 </button>
               )}
               {canUngroup && (
                 <button type="button" onClick={handleUngroupSel} aria-label="Ungroup selection" className="min-w-[40px] min-h-[40px] rounded-full bg-[#222228]/90 text-white flex items-center justify-center shadow-lg focus-ring">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="10" width="11" height="11" rx="1.5" /><path d="M14 3h7v7" /><path d="M21 3l-7 7" /></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="9.5" height="9.5" rx="1" /><path d="M12.5 12.5L14.8 14.8" /><rect x="14.8" y="14.8" width="7" height="7" rx="1" /></svg>
                 </button>
               )}
               <button type="button" onClick={handleDelete} aria-label="Delete selection" className="min-w-[40px] min-h-[40px] rounded-full bg-[#222228]/90 text-rose-400 flex items-center justify-center shadow-lg focus-ring">
