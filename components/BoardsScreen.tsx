@@ -21,8 +21,17 @@ interface BoardsScreenProps {
   theme: 'dark' | 'light';
 }
 
-/* Visible deploy tag: tells at a glance which build the phone is running. */
-const BUILD_TAG = 'DEC 6 - 9:25P';
+/* Visible deploy tag: tells at a glance which build the phone is running.
+   Stamped at build time, so it can only say when the shipped bundle was made. */
+declare const __BUILD_STAMP__: string;
+const BUILD_TAG = (() => {
+  const iso = typeof __BUILD_STAMP__ === 'string' ? __BUILD_STAMP__ : '';
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return 'DEV BUILD';
+  const mon = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getMonth()];
+  const hh = d.getHours();
+  return `${mon} ${d.getDate()} - ${((hh + 11) % 12) + 1}:${String(d.getMinutes()).padStart(2, '0')}${hh < 12 ? 'A' : 'P'}`;
+})();
 
 function relTime(ts: number): string {
   const now = Date.now();

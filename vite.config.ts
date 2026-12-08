@@ -9,6 +9,11 @@ export default defineConfig(() => {
       port: 3000,
       host: '0.0.0.0',
     },
+    define: {
+      /* Real build stamp: the boards screen deploy tag always shows when this
+         bundle was actually built. */
+      __BUILD_STAMP__: JSON.stringify(new Date().toISOString()),
+    },
     build: {
       target: 'esnext',
       rollupOptions: {

@@ -45,6 +45,14 @@ interface AtomInfo {
 
 const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInfo[] => {
   const inlineish = (el: Element) => { const cs = win.getComputedStyle(el); return cs.display.startsWith('inline'); };
+  const styledBox = (el: Element) => {
+    const cs = win.getComputedStyle(el);
+    const bw = parseFloat(cs.borderTopWidth) || 0;
+    const m = (cs.backgroundColor || '').match(/rgba?\(([^)]+)\)/);
+    let a = 0;
+    if (m) { const p = m[1].split(',').map((v) => parseFloat(v.trim())); a = p.length > 3 ? p[3] : 1; }
+    return bw > 0.5 || a >= 0.06;
+  };
   const cands: { el: Element; r: DOMRect }[] = [];
   root.querySelectorAll('*').forEach((el) => {
     const tag = el.tagName.toLowerCase();
@@ -52,7 +60,7 @@ const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInf
     let keep = false;
     if (kids === 0) keep = true;
     else if (tag === 'svg' || tag === 'button' || tag === 'a' || tag === 'input' || tag === 'select' || tag === 'textarea' || tag === 'label' || tag === 'img') {
-      keep = Array.prototype.every.call(el.children, (c: Element) => inlineish(c) || c.tagName.toLowerCase() === 'svg');
+      keep = Array.prototype.every.call(el.children, (c: Element) => inlineish(c) || c.tagName.toLowerCase() === 'svg') || styledBox(el);
     }
     if (!keep) return;
     const cs = win.getComputedStyle(el);
@@ -96,7 +104,8 @@ const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInf
     }
     if (kind === 'box' && bgAlpha < 0.06 && strokeW <= 0.5 && !text) continue;
     let tr: DOMRect | null = null;
-    c.el.querySelectorAll('*').forEach((d) => {
+    const walkEls: Element[] = c.el.childElementCount === 0 ? [c.el] : Array.from(c.el.querySelectorAll('*'));
+    walkEls.forEach((d) => {
       if (d.childElementCount === 0 && (d.textContent || '').trim()) {
         const dr = d.getBoundingClientRect();
         tr = tr

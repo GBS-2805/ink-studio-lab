@@ -523,8 +523,11 @@ export function buildCatalogueNodes(
     y: Math.round(c.y - H / 2),
     lkKit: kitId,
     lkSlug: item.slug,
-    /* Blocks stay live: the atom editor ("atoms" badge) breaks a block down
-       and edits any piece in place. The old auto-explode was lossy. */
+    /* Drop-as-default: every Landkit item lands as an editable group. The
+       mounted page reports its atoms once and the board swaps the live page
+       for real nodes sharing a groupId. If the report never arrives the live
+       page stays, so a drop never loses the piece. */
+    lkExplode: true,
     cornerRadius: 10,
   }));
 }

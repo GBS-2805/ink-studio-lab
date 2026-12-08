@@ -477,6 +477,9 @@ export function buildBeuiNodes(
     x: Math.round(c.x - W / 2),
     y: Math.round(c.y - H / 2),
     buId: block.id.replace(/^be-/, ''),
+    /* Drop-as-default: BEUI blocks land as editable groups the same way
+       Landkit items do (the mounted page reports its atoms once). */
+    lkExplode: true,
     cornerRadius: 10,
   }));
 }

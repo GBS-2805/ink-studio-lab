@@ -22,6 +22,14 @@ const GRAB = 18; // outer grab band width in node px, used for drag when selecte
 // to rebuild each one as a real studio node (fill, radius, border, text, icon).
 const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInfo[] => {
   const inlineish = (el: Element) => { const cs = win.getComputedStyle(el); return cs.display.startsWith('inline'); };
+  const styledBox = (el: Element) => {
+    const cs = win.getComputedStyle(el);
+    const bw = parseFloat(cs.borderTopWidth) || 0;
+    const m = (cs.backgroundColor || '').match(/rgba?\(([^)]+)\)/);
+    let a = 0;
+    if (m) { const p = m[1].split(',').map((v) => parseFloat(v.trim())); a = p.length > 3 ? p[3] : 1; }
+    return bw > 0.5 || a >= 0.06;
+  };
   const cands: { el: Element; r: DOMRect }[] = [];
   root.querySelectorAll('*').forEach((el) => {
     const tag = el.tagName.toLowerCase();
@@ -29,7 +37,7 @@ const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInf
     let keep = false;
     if (kids === 0) keep = true;
     else if (tag === 'svg' || tag === 'button' || tag === 'a' || tag === 'input' || tag === 'select' || tag === 'textarea' || tag === 'label' || tag === 'img') {
-      keep = Array.prototype.every.call(el.children, (c: Element) => inlineish(c) || c.tagName.toLowerCase() === 'svg');
+      keep = Array.prototype.every.call(el.children, (c: Element) => inlineish(c) || c.tagName.toLowerCase() === 'svg') || styledBox(el);
     }
     if (!keep) return;
     const cs = win.getComputedStyle(el);
@@ -73,7 +81,8 @@ const collectAtomInfos = (win: Window, root: Element, baseHref: string): AtomInf
     }
     if (kind === 'box' && bgAlpha < 0.06 && strokeW <= 0.5 && !text) continue;
     let tr: DOMRect | null = null;
-    c.el.querySelectorAll('*').forEach((d) => {
+    const walkEls: Element[] = c.el.childElementCount === 0 ? [c.el] : Array.from(c.el.querySelectorAll('*'));
+    walkEls.forEach((d) => {
       if (d.childElementCount === 0 && (d.textContent || '').trim()) {
         const dr = d.getBoundingClientRect();
         tr = tr
@@ -372,15 +381,17 @@ const LkFrame: React.FC<{
     const f = ref.current;
     if (!f) return;
     let infoSent = false;
+    let lastCount = -1;
     const attempt = () => {
       if (infoSent) return;
+      if (!loaded.current) return; // a half-painted page would materialize a broken group
       if (crossRef.current) {
         try { f.contentWindow?.postMessage({ inkAtomCollect: { token: tokenRef.current, wantInfo } }, '*'); } catch { /* ignore */ }
         return;
       }
       try {
         const doc = f.contentDocument;
-        if (!doc) return;
+        if (!doc || doc.readyState !== 'complete') return;
         const pane = doc.querySelector('[data-hook="pane.window"]');
         const rim = pane && pane.querySelector('.rim');
         const root = (rim && rim.lastElementChild) || pane || doc.body;
@@ -394,24 +405,34 @@ const LkFrame: React.FC<{
           return;
         }
         const infos = collectAtomInfos(win, root, baseHref);
+        // Send only when the count has settled across two passes, so a
+        // mid-render snapshot never materializes a partial group.
         if (wantInfo && onAtomInfo && infos.length) {
-          infoSent = true;
-          onAtomInfo(node.id, infos);
+          if (infos.length === lastCount) {
+            infoSent = true;
+            onAtomInfo(node.id, infos);
+          } else lastCount = infos.length;
         }
       } catch { /* ignore */ }
     };
     const t1 = window.setTimeout(attempt, wantInfo ? 450 : 80);
     let t2: number | undefined;
     let t3: number | undefined;
+    let t4: number | undefined;
+    let t5: number | undefined;
     if (wantInfo) {
       t2 = window.setTimeout(attempt, 1150);
       t3 = window.setTimeout(attempt, 1900);
+      t4 = window.setTimeout(attempt, 3000);
+      t5 = window.setTimeout(attempt, 4500);
     }
     return () => {
       infoSent = true;
       window.clearTimeout(t1);
       if (t2) window.clearTimeout(t2);
       if (t3) window.clearTimeout(t3);
+      if (t4) window.clearTimeout(t4);
+      if (t5) window.clearTimeout(t5);
     };
   }, [atomMode, node.id, onAtoms, onAtomInfo]);
   return (
