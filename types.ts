@@ -127,6 +127,7 @@ export interface SceneNode {
   fontWeight?: number;
   fontFamily?: string;
   textColor?: string;
+  shadow?: { x: number; y: number; blur: number; color: string };
   imageUrl?: string;
   imageAdjust?: { b: number; c: number; s: number };
   cardEyebrow?: string;
@@ -233,4 +234,10 @@ export interface AtomInfo {
   text: string; fontSize: number; fontWeight: string; fontFamily: string;
   src?: string;
   trx?: number; tryy?: number; trw?: number; trh?: number;
+  opacity?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textTransform?: string;
+  shadow?: { x: number; y: number; blur: number; color: string };
+  gradient?: { angle: number; stops: [{ offset: number; color: string }, { offset: number; color: string }] };
 }

@@ -365,9 +365,20 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
       const fs = n.fontSize || 24;
       const laid = layoutTextLines(n.text || 'Text', getFontCssStack(n.fontFamily, 'sans'), fs, Math.max(24, n.width), n.fontWeight, (n as { letterSpacing?: string }).letterSpacing);
       const natW = Math.ceil(laid.width);
-      const natH = Math.ceil(laid.lines.length * fs * (n.lineHeight || 1.15) + fs * 0.2);
-      if (natW > n.width + 1 || natH > n.height + 1) {
-        fixes.push({ id: n.id, width: Math.max(n.width, natW), height: Math.max(n.height, natH) });
+      const lineH = fs * (n.lineHeight || 1.15);
+      const natH = Math.ceil(laid.lines.length * lineH + fs * 0.2);
+      // A single-line label that wrapped mid-word hides its true width from
+      // laid.width (the widest FRAGMENT fits by definition). Re-measure the
+      // text unwrapped; when the frame only had room for one line, grow the
+      // frame to the single line instead of leaving the mid-word break.
+      let growW = 0;
+      if (laid.lines.length > 1 && n.height < lineH * 2) {
+        const unwrapped = layoutTextLines(n.text || 'Text', getFontCssStack(n.fontFamily, 'sans'), fs, 100000, n.fontWeight, (n as { letterSpacing?: string }).letterSpacing);
+        if (Math.ceil(unwrapped.width) > n.width + 1) growW = Math.ceil(unwrapped.width);
+      }
+      const natHFinal = growW ? Math.ceil(lineH + fs * 0.2) : natH;
+      if (growW || natW > n.width + 1 || natHFinal > n.height + 1) {
+        fixes.push({ id: n.id, width: Math.max(n.width, growW || natW), height: Math.max(n.height, natHFinal) });
       }
     }
     if (!fixes.length) return;
@@ -1824,6 +1835,8 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
               ? 'url(#scene-thermal-heat)'
               : undefined;
 
+            const shadowBox = (node as { shadow?: { x: number; y: number; blur: number; color: string } }).shadow;
+            const dropShadowCss = shadowBox && !filterAttr ? `drop-shadow(${shadowBox.x}px ${shadowBox.y}px ${shadowBox.blur}px ${shadowBox.color})` : undefined;
             const cx = node.width / 2;
             const cy = node.height / 2;
 
@@ -1833,7 +1846,7 @@ export const VectorCanvas: React.FC<VectorCanvasProps> = ({
                 id={node.id}
                 opacity={op}
                 filter={filterAttr}
-                style={{ mixBlendMode: node.blendMode }}
+                style={{ mixBlendMode: node.blendMode, filter: dropShadowCss }}
                 transform={`translate(${nx + cx}, ${ny + cy}) rotate(${rot}) scale(${sx}, ${sy}) translate(${-cx}, ${-cy})`}
               >
                 {(node.type === 'rect' ||

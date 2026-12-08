@@ -580,10 +580,12 @@ export function materializeLkAtoms(node: SceneNode, atoms: AtomInfo[]): SceneNod
     if (a.bgAlpha >= 0.06 || a.strokeW > 0.5) {
       push(
         {
-          fill: a.bgAlpha >= 0.06 ? a.bg : 'transparent',
+          fill: a.gradient ? { type: 'linear', angle: a.gradient.angle, stops: a.gradient.stops } as never : a.bgAlpha >= 0.06 ? a.bg : 'transparent',
           stroke: a.strokeW > 0.5 ? a.stroke : 'transparent',
           strokeWidth: a.strokeW > 0.5 ? Math.max(1, Math.round(a.strokeW * Math.min(sx, sy))) : 0,
-          cornerRadius: Math.round((a.radius || 0) * sy),
+          opacity: a.opacity ?? 1,
+          ...(a.shadow ? { shadow: a.shadow } : {}),
+          cornerRadius: Math.min(Math.round((a.radius || 0) * sy), Math.floor(Math.min(w, h) / 2)),
           x,
           y,
           width: w,
@@ -597,11 +599,14 @@ export function materializeLkAtoms(node: SceneNode, atoms: AtomInfo[]): SceneNod
       push(
         {
           type: 'text',
-          text: a.text,
+          text: a.textTransform === 'uppercase' ? a.text.toUpperCase() : a.textTransform === 'lowercase' ? a.text.toLowerCase() : a.textTransform === 'capitalize' ? a.text.replace(/\b\w/g, (m) => m.toUpperCase()) : a.text,
           fontSize: fs,
           fontWeight: /^\d+$/.test(a.fontWeight) ? Number(a.fontWeight) : 600,
           fontFamily: a.fontFamily,
           textColor: a.color,
+          opacity: a.opacity ?? 1,
+          ...(a.letterSpacing !== undefined ? { letterSpacing: (a.letterSpacing * Math.min(sx, sy)).toFixed(2) + 'px' } : {}),
+          ...(a.lineHeight !== undefined && a.fontSize ? { lineHeight: Math.round((a.lineHeight / a.fontSize) * 100) / 100 } : {}),
           x: Math.round(node.x + (a.trx || 0) * sx),
           y: Math.round(node.y + (a.tryy || 0) * sy - fs * 0.28),
           width: Math.max(8, Math.round(a.trw * sx)),
