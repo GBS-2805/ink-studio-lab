@@ -88,6 +88,11 @@ export const WHEEL_ACCENTS: Record<WheelPalette, WheelAccents> = {
     dot: '#78D7FF',
     handle: 'linear-gradient(90deg, #FF323C 0%, #FF9628 34%, #FFE464 52%, #78D7FF 100%)',
   },
+  frost: {
+    track: 'rgba(236, 224, 205, 0.55)',
+    dot: '#E4D3BC',
+    handle: 'linear-gradient(135deg, #EFE5D2 0%, #E2D3BB 100%)',
+  },
 };
 
 /** Chrome accents across the editor follow the chosen wheel theme via CSS vars. */
