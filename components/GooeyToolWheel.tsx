@@ -192,7 +192,19 @@ void main() {
   float reveal = clamp(disc * u_heatOn * breath, 0.0, 1.0);
 
   vec3 colOut;
-  if (u_palette > 0.5) {
+  if (u_palette > 1.5) {
+    // Frost (emotchi milk): flat warm-milk body with a shaded rim, faint riso
+    // grain, and the board's dot grid ghosting through the mass.
+    vec3 milk = vec3(0.878, 0.835, 0.773); // #E0D5C5
+    float rimBand = smoothstep(0.0, 0.30, edge - field); // 0 deep inside, 1 at silhouette
+    float rimDark = 1.0 - 0.16 * rimBand;
+    colOut = milk * rimDark * (1.0 - 0.08 * bodyDepth);
+    vec2 cell = mod(px, 34.0) - vec2(17.0);
+    float dg = 1.0 - smoothstep(3.0, 5.0, length(cell));
+    float gn = fract(sin(dot(px + vec2(u_time * 13.0, u_time * 7.0), vec2(12.9898, 78.233))) * 43758.5453);
+    colOut = colOut * (1.0 - 0.06 * dg) * (0.945 + 0.11 * gn);
+    colOut *= 1.0 + 0.05 * reveal;
+  } else if (u_palette > 0.5) {
     // Approved thermal master (photo-67e836 + the v14 mock the user signed off):
     // the ramp fills the WHOLE goo — navy rim through blue, teal, green, gold
     // and orange into the red cores under the icons. Heat is a full-mass field
@@ -226,7 +238,7 @@ void main() {
     colOut = orbCol;
   }
 
-  float alphaOut = alpha * mix(1.0, 0.62, coolMask);
+  float alphaOut = alpha * mix(1.0, 0.62, coolMask) * (u_palette > 1.5 ? 0.92 : 1.0);
 
   gl_FragColor = vec4(colOut * alphaOut, alphaOut);
 }
