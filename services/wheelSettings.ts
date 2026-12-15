@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-export type WheelPalette = 'goo' | 'heat';
+export type WheelPalette = 'goo' | 'heat' | 'frost';
 
 export interface WheelSettings {
   palette: WheelPalette;
@@ -38,7 +38,7 @@ export function loadWheelSettings(): WheelSettings {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
-        if (parsed.palette === 'heat' || parsed.palette === 'goo') cached.palette = parsed.palette;
+        if (parsed.palette === 'heat' || parsed.palette === 'frost' || parsed.palette === 'goo') cached.palette = parsed.palette;
         (['magneticDock', 'flingInertia', 'fadeUnused', 'showIcons'] as const).forEach((k) => {
           if (typeof parsed[k] === 'boolean') cached[k] = parsed[k];
         });

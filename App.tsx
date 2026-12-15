@@ -143,7 +143,7 @@ export const App: React.FC = () => {
   const [pngEditId, setPngEditId] = useState<string | null>(null);
   const [sourceFor, setSourceFor] = useState<string | null>(null);
   const [wheelSettingsOpen, setWheelSettingsOpen] = useState(false);
-  const [wheelPalette, setWheelPalette] = useState<'goo' | 'heat'>(() => loadWheelSettings().palette);
+  const [wheelPalette, setWheelPalette] = useState<'goo' | 'heat' | 'frost'>(() => loadWheelSettings().palette);
   useEffect(() => subscribeWheelSettings(() => setWheelPalette(loadWheelSettings().palette)), []);
   const [activeColor, setActiveColor] = useState<string>(COLOR_SYSTEMS[0].primary);
 

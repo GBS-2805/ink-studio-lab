@@ -28,6 +28,11 @@ const orbHeatStyle: React.CSSProperties = {
     'radial-gradient(circle at 44% 47%, #FFF476 0%, #FF9838 16%, #E85C4A 32%, #9A4A6E 48%, #3E4450 64%, rgba(62,68,80,0) 76%)',
 };
 
+const orbFrostStyle: React.CSSProperties = {
+  background:
+    'radial-gradient(circle at 32% 28%, #FBF6EA 0%, #EFE5D2 42%, #E2D3BB 74%)',
+};
+
 export const WheelSettingsSheet: React.FC<WheelSettingsSheetProps> = ({ open, onClose, theme }) => {
   const [ws, setWs] = React.useState<WheelSettings>(() => loadWheelSettings());
 
@@ -44,6 +49,7 @@ export const WheelSettingsSheet: React.FC<WheelSettingsSheetProps> = ({ open, on
   const cards: { key: WheelPalette; name: string; subs: string[]; orb: React.CSSProperties }[] = [
     { key: 'heat', name: 'Heat', subs: ['real bencho', 'thermal ramp'], orb: orbHeatStyle },
     { key: 'goo', name: 'Goo', subs: ['pink-to-violet', 'gradient cloud'], orb: orbGooStyle },
+    { key: 'frost', name: 'Frost', subs: ['emotchi milk', 'matte frosted'], orb: orbFrostStyle },
   ];
 
   const toggles: { key: keyof WheelSettings; name: string; sub: string }[] = [
@@ -131,7 +137,7 @@ export const WheelSettingsSheet: React.FC<WheelSettingsSheetProps> = ({ open, on
           <p className="pb-2 text-[11px] font-mono-tabular uppercase tracking-wider" style={{ color: c.label }}>
             Wheel palette
           </p>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-3 gap-2.5">
             {cards.map((card) => {
               const selected = ws.palette === card.key;
               return (

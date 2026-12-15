@@ -173,7 +173,7 @@ void main() {
   evalFieldCool(px, field, coolMask);
 
   float edge = 0.40;
-  float fw = mix(0.085, 0.042, u_palette);
+  float fw = u_palette > 1.5 ? 0.085 : mix(0.085, 0.042, u_palette);
   float alpha = smoothstep(edge - fw, edge + fw, field);
   if (alpha <= 0.004) {
     gl_FragColor = vec4(0.0);
@@ -236,7 +236,7 @@ function shadeCpuPixel(
   field: number,
   edge: number,
   reveal: number,
-  palette: 'goo' | 'heat',
+  palette: 'goo' | 'heat' | 'frost',
   heatPower: number
 ): [number, number, number] {
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -251,6 +251,20 @@ function shadeCpuPixel(
   ];
 
   const bodyDepth = clamp01((field - edge) / 0.38);
+  if (palette === 'frost') {
+    // CPU fallback mirrors the GLSL frost branch: warm milk, soft rim shade,
+    // faint grain, dot-grid ghost showing through.
+    const milk: [number, number, number] = [224, 213, 197];
+    const edgeBand = 1 - clamp01((edge - field) / 0.30);   // 0 at edge, 1 inside
+    const rimDark = 1.0 - 0.16 * (1 - edgeBand);
+    let mul = rimDark * (1 - 0.08 * bodyDepth);
+    const grain = (Math.sin(field * 937.0 + reveal * 511.0) % 1.0) * 0.055;
+    return [
+      Math.round((milk[0] * mul + grain * 255)),
+      Math.round((milk[1] * mul + grain * 255)),
+      Math.round((milk[2] * mul + grain * 255)),
+    ];
+  }
   if (palette === 'heat') {
     // Approved thermal master: the ramp fills the whole goo (matches the
     // GLSL branch — navy rim through blue, teal, green, gold, orange, red core).
@@ -848,7 +862,7 @@ export const GooeyToolWheel: React.FC<GooeyToolWheelProps> = ({
         gl.uniform3f(uHot, hot.x, hot.y, hot.radius);
         gl.uniform1f(uHeatOn, heatOn);
         gl.uniform1f(uTime, time);
-        gl.uniform1f(uPalette, ws.palette === 'heat' ? 1 : 0);
+        gl.uniform1f(uPalette, ws.palette === 'heat' ? 1 : ws.palette === 'frost' ? 2 : 0);
         const e0 = exclList[0];
         const e1 = exclList[1];
         gl.uniform4f(uExcl0, e0 ? e0.x : 0, e0 ? e0.y : 0, e0 ? e0.hx : 0, e0 ? e0.hy : 0);
