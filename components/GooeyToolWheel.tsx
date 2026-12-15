@@ -201,8 +201,9 @@ void main() {
     colOut = milk * rimDark * (1.0 - 0.08 * bodyDepth);
     vec2 cell = mod(px, 34.0) - vec2(17.0);
     float dg = 1.0 - smoothstep(3.0, 5.0, length(cell));
-    float gn = fract(sin(dot(px + vec2(u_time * 13.0, u_time * 7.0), vec2(12.9898, 78.233))) * 43758.5453);
-    colOut = colOut * (1.0 - 0.06 * dg) * (0.945 + 0.11 * gn);
+    // Frozen grain: seeded by pixel position only, so the speckle never moves.
+    float gn = fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453);
+    colOut = colOut * (1.0 - 0.06 * dg) * (0.97 + 0.06 * gn);
     colOut *= 1.0 + 0.05 * reveal;
   } else if (u_palette > 0.5) {
     // Approved thermal master (photo-67e836 + the v14 mock the user signed off):
@@ -218,7 +219,8 @@ void main() {
     float h = clamp(1.0 - length(dhb) / R, 0.0, 1.0) + 0.26 * coreFall * u_heatOn * u_heatOn;
     colOut = thermalRamp(pow(clamp(1.0 - h, 0.0, 1.0), 0.90)) * (0.85 + 0.15 * u_heatOn);
     // riso grain so the field reads printed, not plastic
-    float gn = fract(sin(dot(px + vec2(u_time * 13.0, u_time * 7.0), vec2(12.9898, 78.233))) * 43758.5453);
+    // Frozen grain: same speckle field as frost, pinned to pixel position.
+    float gn = fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453);
     colOut *= 0.94 + 0.12 * gn;
   } else {
     // Goo palette (photo-d41623): soft multi-stop gradient cloud under the
